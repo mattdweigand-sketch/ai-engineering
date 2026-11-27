@@ -5,7 +5,7 @@ description: Choose and combine the pack's design, testing, review, and pull req
 
 # AI Engineering
 
-Read the [host contract](references/host.md) and the target repo's instructions. Identify the requested result and stopping point, then load only the components needed.
+Read the [host contract](references/host.md) and the target repo's instructions. Identify the target project, requested result, and stopping point, then read only the components needed. These are ordinary Markdown instructions. Follow their file links directly without requiring registered skill names or slash commands.
 
 | Need | Component |
 |---|---|

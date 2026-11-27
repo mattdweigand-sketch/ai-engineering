@@ -1,5 +1,13 @@
 # Host contract
 
+## Instruction source and target project
+
+The pack is the location of these instruction files. The target project is where the user's engineering task runs. They can be separate checkouts, a remote instruction repo and a local project, or a copied `.ai-engineering/` folder inside the project.
+
+Use the target explicitly named by the user or clearly established in the project context. If the target or task is missing, resolve that before writing. Do not infer that the instruction pack is the target merely because the agent opened it. For an application task, read the pack without changing it. Maintaining the pack requires a request to change the pack itself.
+
+Read the target's existing agent instructions and task router before changing its files. Follow pack links relative to the instruction file that contains them. Run project searches, Git commands, builds, and tests in the target project. When using a bundled helper, resolve its path from the pack while keeping the project working directory. If required instruction files cannot be read, report that gap rather than claiming to have applied them.
+
 ## Scope
 
 The user's actual request, prior scoped grants, target repo instructions, and platform rules govern the work. These skills supply methods. They do not create new authority or override a required approval. Keep read-only requests read-only. Reuse an existing grant for the same action and scope instead of asking again.

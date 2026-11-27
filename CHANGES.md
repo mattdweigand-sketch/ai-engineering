@@ -89,3 +89,15 @@ The previous draft was removed in full and replaced with fresh source components
 - `sources.json`
 
 The old Git metadata was replaced by a new local repository. No source commit or push was created. Ignored test scratch lives under `.checks/`.
+
+## Copy-or-point instruction use
+
+These follow-up edits make the pack usable through direct file reads. The 22 source components, their original hashes, and both notices are unchanged.
+
+- `AGENTS.md`
+- `README.md`
+- `skills/ai-engineering/SKILL.md`
+- `skills/ai-engineering/references/host.md`
+- `AUDIT.md`
+- `CHANGES.md`
+- `evals/RESULTS.md`

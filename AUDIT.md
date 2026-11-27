@@ -129,7 +129,7 @@ The source pins and original file hashes are in `sources.json`. The selected sou
 
 ### Final independent receipt
 
-Verifier `/root/fresh_pack_final_verifier` authored none of the pack. The reviewed 56-file snapshot, excluding `.git/` and `.checks/`, was `ad88051836f20a0cb2024341b668138226c906a6135329da8d380f8da04289bf`. This receipt and the evaluation status were appended afterward. No skill instructions, source manifest, helper, or selection claim changed after that pass.
+Verifier `/root/fresh_pack_final_verifier` authored none of the pack. The reviewed 56-file snapshot, excluding `.git/` and `.checks/`, was `ad88051836f20a0cb2024341b668138226c906a6135329da8d380f8da04289bf`. At that rebuild handoff, only this receipt and the evaluation status were appended after verification. Later changes have their own scope and verification below.
 
 | Findings | Final disposition |
 |---|---|
@@ -142,3 +142,42 @@ The verifier reran the package validator and independently checked the corrected
 Detailed evidence and test limits are in [evals/RESULTS.md](evals/RESULTS.md).
 
 Every replaced and created path will be listed in [CHANGES.md](CHANGES.md).
+
+## Portable instruction use
+
+Apply mode for the requested copy-or-point interface. No plugin is created, no global configuration changes, and no actual project adopts these instructions during this change. The isolated checks use disposable projects under `.checks/`.
+
+### U1 Bind instructions to the intended project
+
+- Bucket is Durable.
+- Action is retune.
+- Location is the prior root `AGENTS.md`, Routes, and the prior router opening.
+- Evidence is `To do engineering work, read` the router and `Read the host contract and the target repo's instructions` without defining source and target locations.
+- Recommendation is to give the instruction pack and target project distinct roles, identify the target before writing, and bind project commands to that target.
+- Applied in AGENTS.md, the component router, and the host contract. The host contract owns detailed path and working-directory rules.
+
+### U2 Make plain-file use explicit
+
+- Bucket is Perishable.
+- Action is retune.
+- Location is the prior README component usage.
+- Evidence is `Examples include` followed by `$architect`, `$tdd`, and other registered-skill shortcuts.
+- Recommendation is to provide direct Markdown entry paths and prompts that work without plugin setup or skill registration.
+- Applied in README.md and the router opening. The 22 source components are unchanged.
+
+### U3 Document the complete copy boundary
+
+- Bucket is Reference.
+- Action is retune.
+- Location is the prior README portability guidance.
+- Evidence is `The portable unit is the whole skills/ collection` with no project entry prompt.
+- Recommendation is to describe pointing at the GitHub or local entry, copying the source tree with peer links and notices intact, and adding an optional pointer to existing project guidance.
+- Applied in README.md. Git metadata, private check scratch, and caches are excluded from a local copy.
+
+### Portability verification
+
+The package validator and whitespace check passed after these edits. Independent verifier `/root/portable_pack_verifier`, which authored none of the pack, returned PASS for U1, U2, and U3. It found no remaining owner-consumer conflict or stale sibling statement.
+
+Both plain-file task checks passed. One used a separate instruction folder and one used a copy nested inside the project. Each new regression failed before the fix and passed after it. Only the four permitted fixture code and test files changed. Existing project guidance, unrelated notes, both instruction copies, and the source pack were unchanged during verification. No registration, installation, slash command, plugin, commit, or remote action was used in those tasks.
+
+The verifier's checked tracked-file snapshot was `9817ec90bf12e537aab4bfa4d7ca9b45e2d5fb8a7cace21d7dfd61b40bac80a3`, based on sorted paths, modes, and bytes. Only this receipt and the evaluation result were appended afterward. Detailed evidence and limits are in [evals/RESULTS.md](evals/RESULTS.md).

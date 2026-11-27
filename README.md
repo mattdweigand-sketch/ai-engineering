@@ -1,8 +1,42 @@
 # AI Engineering
 
-Selected pstack and tstack components in one repo.
+A reusable set of engineering instructions drawn from pstack and tstack. Point an agent at this repo or copy it into a project.
 
-The original task skills stay separate. Their useful detail is preserved. Changes resolve overlap, host dependencies, and conflicting rules.
+Start at [AGENTS.md](AGENTS.md). No plugin, installer, or skill registration is needed. The `SKILL.md` files are Markdown instructions that the agent reads as needed.
+
+## Point an agent at this repo
+
+Paste this into the agent working on your project. Replace the project path and task.
+
+```text
+Read https://github.com/mattdweigand-sketch/ai-engineering/blob/main/AGENTS.md
+and use its engineering instructions.
+The target project is /path/to/project.
+[Describe the task and where to stop.]
+```
+
+The agent needs access to the linked files and your project. A local checkout path can replace the URL. The instruction repo supplies the methods. Your project supplies its own code, context, commands, and rules.
+
+## Copy it into a project
+
+Download this repo's source ZIP and unpack it as `.ai-engineering/` inside the project. Keep the `skills/` tree and license notices together. Leave out `.git/`, `.checks/`, and caches when copying a local checkout.
+
+Then paste this into the agent working in that project.
+
+```text
+Read .ai-engineering/AGENTS.md and use its engineering instructions.
+The target project is the project root, outside .ai-engineering/.
+[Describe the task and where to stop.]
+```
+
+For later sessions, you can add this pointer to the project's existing agent instructions.
+
+```text
+For engineering work, read .ai-engineering/AGENTS.md and follow the selected
+instructions within this project's rules.
+```
+
+Copying files alone does not tell an agent to read them. Use the prompt or pointer above. The instruction folder remains separate from the files the task changes.
 
 ## Components
 
@@ -22,9 +56,9 @@ The original task skills stay separate. Their useful detail is preserved. Change
 
 Five short pstack principles support these skills. They are loaded where a component needs them.
 
-Start with [ai-engineering](skills/ai-engineering/SKILL.md), or use a selected component directly. Examples include `$architect`, `$tdd`, `$review-loop`, `$interrogate`, and `$full-stop`.
+The [entry instructions](AGENTS.md) lead to the [component router](skills/ai-engineering/SKILL.md). You can also ask the agent to read a specific component directly, such as [architect](skills/architect/SKILL.md), [tdd](skills/tdd/SKILL.md), or [review-loop](skills/review-loop/SKILL.md).
 
-The portable unit is the whole `skills/` collection. Peer links and the shared host contract require it to stay together. No skills are installed by creating this repo.
+The original task methods stay separate. Read only those needed for the task. Peer links and the shared host contract require the `skills/` collection to stay together.
 
 ## Selection and changes
 
