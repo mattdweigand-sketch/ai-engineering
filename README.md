@@ -11,6 +11,21 @@ Start at [AGENTS.md](AGENTS.md). No plugin, installer, or skill registration is 
 - [Component router](skills/ai-engineering/SKILL.md) shows which instruction to use for each task.
 - [Current check coverage](evals/RESULTS.md) separates checked behavior from open gaps.
 
+## Repo map
+
+```text
+ai-engineering/
+├── AGENTS.md       Start here
+├── CONTEXT.md      Reading paths and file owners
+├── FILE-MAP.md     Full file list with links
+├── skills/         Task router, engineering methods and source licenses
+├── scripts/        Pack checks and file-map generation
+├── evals/          Tests, results and known gaps
+├── sources.json    Upstream versions and original file hashes
+├── SELECTION.md    What was kept and changed
+└── AUDIT.md        Current tuning decisions and check results
+```
+
 ## Point an agent at this repo
 
 Paste this into the agent working on your project. Replace the project path and task.
@@ -67,4 +82,11 @@ This checks package structure, links, declared components, and source metadata. 
 
 The [check contract](evals/CONTEXT.md) names the commands, inputs, outputs, and limits. When file paths change, rebuild the generated index with `python3 scripts/rebuild_map.py --write` before checking the pack.
 
-The selected components retain the [pstack and tstack MIT notices](skills/ai-engineering/NOTICE.md).
+## Credits
+
+This repo adapts selected components from these projects.
+
+- [pstack](https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack) by Lauren Tan. [MIT license](skills/ai-engineering/licenses/pstack.txt).
+- [tstack](https://github.com/t3dotgg/tstack) by Theo Browne. [MIT license](skills/ai-engineering/licenses/tstack.txt).
+
+The [source notices](skills/ai-engineering/NOTICE.md) retain both credits. [sources.json](sources.json) records the pinned source versions and original file hashes.
