@@ -1,0 +1,108 @@
+---
+name: review-loop
+description: Review a scoped change with an independent reviewer and a bounded correction loop. Use for review loop, sol loop, or repeated review and fixes.
+---
+
+# Review loop
+
+Read the [host contract](../ai-engineering/references/host.md) before using this component.
+
+Use an independent reviewer to improve a scoped change in a bounded loop. Preserve the narrow intent and challenge findings with evidence instead of growing the diff to appease a reviewer.
+
+## Budget
+
+Use the target repo's review budget when it has one. Otherwise use these limits.
+
+- Default: 3 rounds total. Round 1 is full. Later rounds check the changed
+  content in the scoped candidate and open findings.
+- Extend to 5 only for security, permissions, auth, data loss, or
+  state/concurrency, while a blocker or should stays open with evidence. Or when
+  the user asks.
+- Stop early if a round returns only nits. Declined nits need no new round.
+  A comment, doc, or format-only edit avoids another full audit only after the reviewer verifies on the current candidate that it changes neither behavior nor task rules. Permission, workflow, and release-rule changes need current review regardless of file type. Required verification still counts toward the round budget.
+- One reviewer by default. The reviewer must not start more reviewers. A requested or target-required panel follows [council](../council/SKILL.md).
+- Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
+
+## 1. Scope
+
+Run `git status --short`. Do not stash, discard, or include unrelated
+changes. Limit review to the change paths if they separate cleanly.
+Otherwise stop and ask.
+
+Find the base after `git fetch origin`:
+
+- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
+  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
+  change. Base: `git merge-base HEAD origin/<baseRefName>`.
+- Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
+  the user names, or `HEAD` for uncommitted changes only. For an unborn repo, identify the local files and their content hashes rather than inventing a commit.
+
+The candidate is base to working tree in those paths, with untracked files. It includes code, instructions, configuration, and task rules. A Markdown-only policy edit is part of the candidate.
+Use one diff command all rounds. Freeze the candidate during each round and bind each verdict to its commit and tree or recorded local snapshot. Any changed candidate needs fresh verification before shipping. State intent and out-of-scope in 1-2
+sentences. Run covering checks. Do not send code this change breaks. Note
+missing or pre-failing checks in the brief.
+
+## 2. Start the reviewer
+
+Use the independent reviewer the user or target repo named, through the host's available delegation or review tools. If the user explicitly asks for Sol, use a verified available Sol route. Otherwise use a separate native reviewer. Record only the identity, model, and effort the host actually exposes. If a required route is unavailable, report review as pending. Do not substitute self-review or silently replace a named model.
+
+Use an isolated checkout for executed checks. Supply the request, scope, base, candidate commit and tree or local snapshot, and check results. Preserve the reviewer's returned ID so later rounds can address that reviewer. Recheck that the candidate has not changed before accepting its verdict.
+
+Do not edit scoped files while review runs. Wait for the notice. Do not
+poll or start a second reviewer. Timeout, error, or no reply is not
+approval. On failure, cancel, verify stop, restart with the ledger.
+
+Round 1 brief, without relying on inherited chat history:
+
+```
+Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
+See: git diff <base> [-- <paths>]; git status --short (read untracked).
+Read surrounding code. Find bugs, broken callers, mismatch with intent.
+Skip style unless it hides a bug. Hold to the smallest change. Give each actionable finding a concrete failure path and an exact code trace or a reproduction command and observed output. A rare authority, data-loss, stale-evidence, or concurrency failure can still block. Unrelated existing issues are notes.
+blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+Reply:
+VERDICT: APPROVE or CHANGES
+S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
+```
+
+## 3. Answer findings
+
+Check each finding and severity against its evidence. Reproduce submitted commands when possible, using the proof standard in [interrogate](../interrogate/SKILL.md). An author may dispute with evidence, but may not relabel a proven failure just to get clearance. A static code trace remains valid evidence when execution is impractical.
+
+- Agree: smallest fix. Prefer delete or narrow over new lock, cache,
+  helper, or option. Fix the case that happened. Add one focused test
+  that fails without the fix, if intent needs it.
+- Disagree: say why, with evidence (file:line, test, output).
+- Out of scope or nit: decline in one line. List as follow-up.
+
+Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
+review grew the diff, cut first. Do not agree just to end the loop.
+
+## 4. Next round
+
+Start one only if budget remains and a blocker or should is open, the candidate
+changed, or approval does not cover the current candidate. Use the saved native reviewer ID or the target's supported follow-up route. Send the round 1 brief,
+the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
+diff, and the change since last round. Tell the reviewer to check open IDs and the changed candidate content, including task rules.
+Mark each old id `resolved` or `still open: <reason>`.
+
+## 5. Stop and ship
+
+Agreed: APPROVE bound to the current candidate's commit and tree or recorded local snapshot, no blocker or should open,
+no concern of your own. Stuck: an item stays disputed after two replies,
+or budget ends. Show both sides in 2-3 lines each. The user decides.
+Budget end is not approval.
+
+Do not push during the loop. Push after agreement only if the user asked
+to push, ship, or update the PR. If you push to a PR, add above the model
+blurb:
+
+`Reviewed with review-loop: <N> rounds with <verified reviewer identity>. Candidate: <verified commit and tree or local snapshot>. Verdict: approved`.
+
+Use that receipt only when the agreement above covers the version being pushed. If the candidate changes before handoff, return to current-candidate verification.
+
+Add `on <effort>` only if verified.
+
+Report: rounds, model, what the review changed, diff size before/after, fixed and
+declined findings with reasons, usage if exposed (else say not), pushed or not.
