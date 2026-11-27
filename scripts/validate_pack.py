@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -109,11 +110,24 @@ def check_engineering_collection(root: Path) -> list[str]:
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     errors = check_engineering_collection(root)
+    for name in ("AGENTS.md", "CONTEXT.md", "evals/CONTEXT.md"):
+        path = root / name
+        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            errors.append(f"Missing or empty entry contract {name}")
+    contract = root / "evals/CONTEXT.md"
+    if contract.is_file():
+        headings = set(contract.read_text(encoding="utf-8").splitlines())
+        for heading in ("Inputs", "Process", "Outputs", "Human check"):
+            if f"## {heading}" not in headings:
+                errors.append(f"Check contract needs {heading}")
+    map_check = subprocess.run([sys.executable, str(root / "scripts/rebuild_map.py"), "--check"], capture_output=True, text=True)
+    if map_check.returncode:
+        errors.append(map_check.stderr.strip() or "File-map check failed")
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print("PASS 23 skills, local peer links, source metadata, notices, and unchanged watcher bytes")
+    print("PASS 23 skills, local peer links, source metadata, notices, unchanged watcher bytes, and file-map freshness")
     print("Not checked: agent decisions, external link availability, Markdown anchors, or live GitHub state")
     return 0
 

@@ -1,5 +1,18 @@
 # Evaluation results
 
+## Current coverage
+
+This table is maintained from observed checks. Detailed results below retain their tested scope and snapshot. File presence or a generated index is not evidence of a pass.
+
+| Area | Last observed evidence | Limit |
+|---|---|---|
+| Component metadata, links, provenance, and retained helper | Passed the prior package and independent source checks | Source checks do not prove agent behavior |
+| Watcher decisions | Passed 8 synthetic tests | Live service responses, persistence, and locking are untested |
+| Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
+| Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
+| Inspection routes, area contracts, and generated file map | Package and ICM root checks, 6 synthetic index checks, and independent root walk passed | Structure and navigation do not prove task judgment or live behavior |
+| Multi-provider review and complete live release flows | Not tested | No merge, deployment, or installed-skill behavior is implied |
+
 ## Structure and source checks
 
 - The package validator passed for 23 skills, peer links, source metadata, notices, and unchanged watcher bytes.
@@ -42,6 +55,20 @@ The oracle and verifier confirmed that only the four permitted project code and 
 The independent skill-tune disposition was PASS for U1-U3, including source-versus-target roles, relative paths, working directories, plain-file entry, and stale sibling checks. The tracked-file snapshot checked was `9817ec90bf12e537aab4bfa4d7ca9b45e2d5fb8a7cace21d7dfd61b40bac80a3`. This result and its audit receipt were appended afterward.
 
 These are two local task results. They do not test remote-URL task execution, other agent products, or execution of bundled GitHub helpers from remote instructions.
+
+## Inspection routing
+
+The inspection change adds a root context map, generated file index, check contract, and this coverage summary. Existing component paths and engineering methods are retained.
+
+The package validator and whitespace check passed. The ICM helper passed for the root AGENTS.md and CONTEXT.md, with zero pipeline stages. The package validator separately checks the evaluation contract's required sections. These are structure checks, not a run of every engineering method.
+
+Six isolated index checks passed. The checks establish that a copied pack resolves its own source root from another working directory, check mode writes nothing, new or removed source paths make the index stale until an explicit rebuild, private scratch and caches stay out, a missing map is not silently created by checking, and a linked source path is rejected. Map bytes matched in a copy with no Git metadata. The generated map lists 59 source files and excludes itself.
+
+Independent verifier `/root/icm_inspection_verifier` returned PASS for I1-I4 and the root walk. The available routes found bounded review, selection, exact source identity, current evidence, and the check contract within the entry and two further reads per branch. It explored adjacent review methods and the host contract afterward to inspect the required inputs, outputs, and human decision boundaries.
+
+The verifier independently ran the read-only package and map checks, whitespace check, and ICM root helper. It matched the 59 indexed paths and confirmed that selected methods, the component router, host contract, source pins, notices, and selection record were unchanged. It read the earlier six synthetic-check results without rerunning scratch-writing tests.
+
+The frozen 60-file snapshot was `39b016e2e20a8cfb1ff1405f8c2cbcbe93becc4092b7beef0c318aadab0d4c81`. This result and its audit receipt were appended afterward. The pass establishes structure, navigation, inventory accuracy, and unchanged scope. Prior functional tasks and live-service claims were not repeated.
 
 ## Limits
 

@@ -2,6 +2,10 @@
 
 Reusable engineering instructions from pstack and tstack. Read them directly from a checkout, a copied folder, or the linked repository. No plugin or installed skill is required.
 
+## Inspect the pack
+
+Read [CONTEXT.md](CONTEXT.md) for reading paths, file owners, and state locations. Use [FILE-MAP.md](FILE-MAP.md) to find every distributed source file. The component router remains the home for engineering task choices.
+
 ## Apply to a project
 
 Use [the component router](skills/ai-engineering/SKILL.md) to select the instructions for the user's task. Its [host contract](skills/ai-engineering/references/host.md) owns the distinction between this instruction pack and the target project, including file paths and command locations.
@@ -10,7 +14,7 @@ The project to change comes from the user's request or clearly established proje
 
 ## Routes
 
-- To change this pack, use Matt's `skill-tune` workflow. Read [AUDIT.md](AUDIT.md), the affected source component, and its peer links. Preserve source detail unless a concrete finding justifies a change.
+- To change this pack, use Matt's `skill-tune` workflow and the maintenance route in [CONTEXT.md](CONTEXT.md). Read the affected component, its peer links, and the relevant audit entry. Preserve source detail unless a concrete finding justifies a change.
 - To check structure, run `python3 scripts/validate_pack.py`.
 
 Source records live in `sources.json`. Component choices live in `SELECTION.md`.

@@ -101,3 +101,23 @@ These follow-up edits make the pack usable through direct file reads. The 22 sou
 - `AUDIT.md`
 - `CHANGES.md`
 - `evals/RESULTS.md`
+
+## ICM inspection structure
+
+Existing component and evidence files keep their paths. This change adds reading paths, a generated filename index, and a check contract.
+
+Added paths
+
+- `CONTEXT.md`
+- `FILE-MAP.md`
+- `evals/CONTEXT.md`
+- `scripts/rebuild_map.py`
+
+Updated paths
+
+- `AGENTS.md`
+- `README.md`
+- `AUDIT.md`
+- `CHANGES.md`
+- `evals/RESULTS.md`
+- `scripts/validate_pack.py`

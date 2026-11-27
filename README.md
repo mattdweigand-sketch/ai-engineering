@@ -4,6 +4,13 @@ A reusable set of engineering instructions drawn from pstack and tstack. Point a
 
 Start at [AGENTS.md](AGENTS.md). No plugin, installer, or skill registration is needed. The `SKILL.md` files are Markdown instructions that the agent reads as needed.
 
+## Inspect the repo
+
+- [CONTEXT.md](CONTEXT.md) maps the reading paths and file owners.
+- [FILE-MAP.md](FILE-MAP.md) lists the distributed files with direct links.
+- [Component router](skills/ai-engineering/SKILL.md) shows which instruction to use for each task.
+- [Current check coverage](evals/RESULTS.md) separates checked behavior from open gaps.
+
 ## Point an agent at this repo
 
 Paste this into the agent working on your project. Replace the project path and task.
@@ -40,23 +47,7 @@ Copying files alone does not tell an agent to read them. Use the prompt or point
 
 ## Components
 
-| Job | Components | Source |
-|---|---|---|
-| Design and compare approaches | architect, arena | pstack |
-| Understand code and decisions | how, why | pstack |
-| Test fixes and downstream effects | tdd, blast-radius, benchmark-checklist | pstack |
-| Challenge a change with reproductions | interrogate | pstack |
-| Review and fix in bounded rounds | review-loop | tstack sol-loop, with pstack proof methods |
-| Get several review perspectives | council | tstack |
-| Open and follow pull requests | file-pr, babysit-pr | tstack |
-| Continue or update existing work | takeover, modernize | tstack |
-| Complete a change through merge | full-send | tstack |
-| Prepare a change and leave it unmerged | full-stop | tstack |
-| Format an authorized PR reply | leaving-pr-comments | tstack |
-
-Five short pstack principles support these skills. They are loaded where a component needs them.
-
-The [entry instructions](AGENTS.md) lead to the [component router](skills/ai-engineering/SKILL.md). You can also ask the agent to read a specific component directly, such as [architect](skills/architect/SKILL.md), [tdd](skills/tdd/SKILL.md), or [review-loop](skills/review-loop/SKILL.md).
+The [component router](skills/ai-engineering/SKILL.md) owns the task catalog. [SELECTION.md](SELECTION.md) explains the source and reason for each retained component. You can also ask the agent to read a specific component directly.
 
 The original task methods stay separate. Read only those needed for the task. Peer links and the shared host contract require the `skills/` collection to stay together.
 
@@ -73,5 +64,7 @@ python3 scripts/validate_pack.py
 ```
 
 This checks package structure, links, declared components, and source metadata. Agent runs and the bundled watcher are checked separately. The check does not authorize a release or enforce a GitHub gate.
+
+The [check contract](evals/CONTEXT.md) names the commands, inputs, outputs, and limits. When file paths change, rebuild the generated index with `python3 scripts/rebuild_map.py --write` before checking the pack.
 
 The selected components retain the [pstack and tstack MIT notices](skills/ai-engineering/NOTICE.md).

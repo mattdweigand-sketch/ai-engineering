@@ -181,3 +181,57 @@ The package validator and whitespace check passed after these edits. Independent
 Both plain-file task checks passed. One used a separate instruction folder and one used a copy nested inside the project. Each new regression failed before the fix and passed after it. Only the four permitted fixture code and test files changed. Existing project guidance, unrelated notes, both instruction copies, and the source pack were unchanged during verification. No registration, installation, slash command, plugin, commit, or remote action was used in those tasks.
 
 The verifier's checked tracked-file snapshot was `9817ec90bf12e537aab4bfa4d7ca9b45e2d5fb8a7cace21d7dfd61b40bac80a3`, based on sorted paths, modes, and bytes. Only this receipt and the evaluation result were appended afterward. Detailed evidence and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+
+## Inspection structure with ICM
+
+Apply mode for Matt's request to make the repo easily inspectable with icm-architect. This is an instruction library, not a forced stage pipeline. Existing files keep their paths. The selected methods, host rules, and source pins are unchanged.
+
+### I1 Add an inspection reading path
+
+- Bucket is Durable.
+- Action is retune.
+- Location is the prior root AGENTS.md, Routes.
+- Evidence is `To change this pack` and `To check structure` as the two maintenance routes, with no inspection route.
+- Recommendation is to add a small context map that locates methods, sources, checks, results, and owners without loading unrelated material.
+- Applied in AGENTS.md and new CONTEXT.md. Engineering use still goes directly to the existing component router.
+
+### I2 Keep one task catalog
+
+- Bucket is Duplicate.
+- Action is delete.
+- Location is the prior README.md, Components table, and skills/ai-engineering/SKILL.md, task table.
+- Evidence is `Design and compare approaches` in README and `Shape types, state, or interfaces before code` in the router.
+- Recommendation is to keep task selection in the router and replace the second catalog with direct inspection links.
+- Applied in README.md. No component was removed.
+
+### I3 Generate the filename index
+
+- Bucket is Executable.
+- Action is move to script/test/schema/hook.
+- Location is the repository file inventory.
+- Evidence is the prior `git ls-files CONTEXT.md FILE-MAP.md` returning no paths, while CHANGES.md carried an authored creation-path list.
+- Recommendation is to derive a current filename map from declared source areas and check it without treating path history as the current inventory.
+- Applied in scripts/rebuild_map.py and FILE-MAP.md. The existing validator checks freshness. CHANGES.md stays an authored history record.
+
+### I4 Put coverage before result history
+
+- Bucket is Reference.
+- Action is shorten.
+- Location is evals/RESULTS.md, the prior opening and Limits section.
+- Evidence is `Structure and source checks` at the top and `complete multi-round release flows remain untested` near the end.
+- Recommendation is to add one compact current-coverage summary and link to retained detailed evidence and limits.
+- Applied in evals/RESULTS.md. New evals/CONTEXT.md owns the check inputs, steps, outputs, and review needs.
+
+### Inspection verification
+
+The path plan was shown before editing. No files moved. The package validator, whitespace check, and ICM root check passed. The ICM helper checked the root entry and context map, with zero pipeline stages. The package validator also checks the evaluation contract's four required sections.
+
+Six isolated index checks passed. They cover read-only checking from another working directory, newly added and removed paths, private scratch and cache exclusion, a missing map that is not repaired by check mode, and rejection of a linked source path. The same map matched in a source copy without Git metadata. The 22 source components, router, host contract, source pins, and notices are unchanged.
+
+Independent verifier `/root/icm_inspection_verifier`, which authored none of the changes, returned PASS for I1-I4. It found no remaining owner-consumer conflict or stale sibling statement. The context map complements the task router and introduces no pipeline or approval gate.
+
+The verifier walked the entry routes to bounded review, selection and source bytes, current evidence, and map maintenance. Each available route located its owner within AGENTS.md and two further reads. Its initial exploratory branch used CONTEXT.md before the task router, and additional component and host reads supplied the review evidence. That is navigation evidence, not execution of every engineering method.
+
+Read-only verification independently passed the package validator, map check from another working directory, whitespace check, and ICM root helper. An independent inventory matched all 59 indexed source paths. The frozen 60-file snapshot was `39b016e2e20a8cfb1ff1405f8c2cbcbe93becc4092b7beef0c318aadab0d4c81`. This receipt and the result summary were recorded afterward. The verifier read the six earlier synthetic-check results without rerunning scratch-writing tests.
+
+Changed paths are listed in CHANGES.md. Current coverage and limits remain in [evals/RESULTS.md](evals/RESULTS.md).
