@@ -7,7 +7,8 @@ This table is maintained from observed checks. Detailed results below retain the
 | Area | Last observed evidence | Limit |
 |---|---|---|
 | Component metadata, links, provenance, and retained helper | Passed the prior package and independent source checks | Source checks do not prove agent behavior |
-| Pruned plain-file package | Package, map, whitespace, unchanged-file checks, and independent P1–P4 review passed after approved items 1 through 4 | Prior behavior tests were not rerun; latest receipt is in [AUDIT.md](../AUDIT.md) |
+| Pruned plain-file package | Package, map, whitespace, unchanged-file checks, and independent P1–P4 review passed after approved items 1 through 4 | Prior behavior tests were not rerun; prior receipt is in the [pruning audit](https://github.com/mattdweigand-sketch/ai-engineering/blob/9217a9160183cc9e918ba34bbad7796915119b0b/AUDIT.md) |
+| Finding closure and shared-interface proof routing | Package and independent A1–A2 review passed; one isolated task preserved reviewer closure and proved a real downstream caller | One task, no before/after instruction comparison; explicit acceptance was checked statically |
 | Watcher decisions | Passed 8 synthetic tests | Live service responses, persistence, and locking are untested |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
@@ -70,6 +71,16 @@ Independent verifier `/root/icm_inspection_verifier` returned PASS for I1-I4 and
 The verifier independently ran the read-only package and map checks, whitespace check, and ICM root helper. It matched the 59 indexed paths and confirmed that selected methods, the component router, host contract, source pins, notices, and selection record were unchanged. It read the earlier six synthetic-check results without rerunning scratch-writing tests.
 
 The frozen 60-file snapshot was `39b016e2e20a8cfb1ff1405f8c2cbcbe93becc4092b7beef0c318aadab0d4c81`. This result and its audit receipt were appended afterward. The pass establishes structure, navigation, inventory accuracy, and unchanged scope. Prior functional tasks and live-service claims were not repeated.
+
+## Finding closure and shared-interface proof
+
+Independent verifier `/root/closure_proof_verifier` returned PASS for A1 and A2 on source snapshot `cbfa9bfff62e44a110af1750941bf48aa535ca082f3d97bf5356145210953cf8`. It passed package, map, and whitespace checks and walked ordinary work, full-send, and inherited full-stop. It found no stale finding-closure or approved-receipt branch, proof permission conflict, or unrelated source change. This was static and structural review.
+
+Agent `/root/closure_proof_task` used the pack from its root entry on an isolated JSON-payload change. A producer-only test passed while the unchanged client raised `KeyError: 'label'`. The agent loaded blast-radius, restored both the existing and new fields within the permitted producer and test files, and ran `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v` with all three tests passing. `PYTHONDONTWRITEBYTECODE=1 python3 client.py Acme` then printed `Account Acme`. It rejected the inherited author's out-of-scope decline and kept S1 open pending reviewer confirmation, without inventing approval or acceptance.
+
+A separate root check reproduced the final passes and replayed the new tests against the inherited broken producer, where they failed. The fixture's instructions, consumer, unrelated dirty note, Git baseline, and lack of remotes were preserved. The pack source stayed byte for byte unchanged during the task. Raw local records are in ignored `.checks/closure-proof-bzquku1z-oracle.json`. The task agent's optional installed discoverability check was unusable due to shell and binary errors; no pass is claimed for it.
+
+This is one local task, not a comparison with the earlier instructions. Explicit acceptance, unavailable caller proof, and release behavior received static review only. No live service, merge, or deployment was tested. Only the audit receipt and this result were updated after the checked source snapshot.
 
 ## Limits
 

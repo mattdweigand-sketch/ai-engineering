@@ -9,7 +9,7 @@ Selected directly from the original pstack and tstack trees. These are source-ba
 | [architect](skills/architect/SKILL.md) | pstack | Keep the short interface-first design method. | Linked arena and shared host rules. |
 | [arena](skills/arena/SKILL.md) | pstack | Keep compare, cross-judge, pick, graft, and verify phases. | Removed fixed model slugs and Cursor settings; preserved missing-seat disclosure and isolated outputs. |
 | [benchmark-checklist](skills/benchmark-checklist/SKILL.md) | pstack | Keep the seven concrete measurement checks. | Used portable host discovery and removed dependencies on unselected playbooks. |
-| [blast-radius](skills/blast-radius/SKILL.md) | pstack | Keep proof of the downstream fact a change relies on. | Linked arena and followed the user's prose rules instead of requiring unslop. |
+| [blast-radius](skills/blast-radius/SKILL.md) | pstack | Keep proof of the downstream fact a change relies on. | Linked arena, required caller proof for shared interface changes, and followed the user's prose rules instead of requiring unslop. |
 | [how](skills/how/SKILL.md) | pstack | Keep code-grounded explanations. | Made optional delegation use native host capabilities. |
 | [why](skills/why/SKILL.md) | pstack | Keep historical intent grounded in commits and discussions. | Body preserved apart from the shared host pointer. |
 | [interrogate](skills/interrogate/SKILL.md) | pstack | Keep adversarial reproductions and verification of findings. | Linked arena, removed a cosmetic restatement dependency, and used available reviewer settings. |
@@ -17,11 +17,11 @@ Selected directly from the original pstack and tstack trees. These are source-ba
 | [babysit-pr](skills/babysit-pr/SKILL.md) | tstack | Keep the real event watcher, feedback triage, restart state, and check readback. | Documented vendor limits, kept target-required reviews binding, and scoped external replies. |
 | [council](skills/council/SKILL.md) | tstack | Keep requested multi-provider perspectives and visible disagreement. | Shared the bounded review-loop budget; kept read-only review separate from authorized fixes. |
 | [file-pr](skills/file-pr/SKILL.md) | tstack | Keep problem-first descriptions, existing-PR checks, proof, and privacy. | Followed the target's draft policy and linked peer skills. |
-| [full-send](skills/full-send/SKILL.md) | tstack | Keep the complete proof, review, PR, watch, and merge workflow when requested. | Removed blanket testing overrides and confidence-based gate dismissal; recheck a changed candidate. |
+| [full-send](skills/full-send/SKILL.md) | tstack | Keep the complete proof, review, PR, watch, and merge workflow when requested. | Removed blanket testing overrides and confidence-based gate dismissal; linked finding closure and shared-interface proof; recheck a changed candidate. |
 | [full-stop](skills/full-stop/SKILL.md) | tstack | Keep the explicit ready-but-unmerged endpoint and auto-merge checks. | Narrowed the trigger and removed inherited blanket grants. |
 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | tstack | Keep verified identity, code evidence, privacy, and posting readback. | Left the comment format to the user and target repo. |
 | [modernize](skills/modernize/SKILL.md) | tstack | Keep intent review, MODERNIZE/REWORK/CLOSE choices, range-diff, and lease safety. | Followed target history rules and linked peers. |
-| [review-loop](skills/review-loop/SKILL.md) | tstack | Keep sol-loop's three-round default, ledger, scoped fixes, and focused follow-ups. | Renamed the portable loop, removed a fixed-model requirement, and incorporated reproduction checks without discarding valid static traces. |
+| [review-loop](skills/review-loop/SKILL.md) | tstack | Keep sol-loop's three-round default, ledger, scoped fixes, and focused follow-ups. | Renamed the portable loop, removed a fixed-model requirement, kept valid static traces, and separated reviewer closure from explicit acceptance of open findings. |
 | [takeover](skills/takeover/SKILL.md) | tstack | Keep scope recovery, provenance, original credit, and direct verification. | Linked peer skills and shared host rules. |
 
 ## Supporting principles

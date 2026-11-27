@@ -9,6 +9,8 @@ Read the [host contract](../ai-engineering/references/host.md) before using this
 
 Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
 
+For changes to shared helpers, public interfaces, schemas, or wire formats, prove compatibility by running at least one affected downstream caller through the real changed interface with realistic inputs. A mocked boundary or a helper-only unit test does not establish caller compatibility. Record the command, result, and candidate it covered. Use the target's permitted test methods and mark compatibility unproven if that run cannot be made.
+
 Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it's shaped that way. Blast radius tells you what it breaks somewhere else.
 
 Listing the callers is not the job. The agent can grep those in a second. The job is the breakage grep won't show you.

@@ -43,6 +43,7 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
 - Add one focused test that fails without the fix, when the behavior has none
   and the repo has a test setup.
+- For changes to shared helpers, public interfaces, schemas, or wire formats, use [blast-radius](../blast-radius/SKILL.md) for downstream caller proof.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots to the
   PR when they help and you have a way to upload them.
@@ -56,8 +57,7 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
-- Required reviews have finished, and each actionable finding is fixed or dismissed with a
-  written reason.
+- Required reviews have finished, and actionable findings meet [review-loop's closure rules](../review-loop/SKILL.md#3-answer-findings) for the current candidate.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.

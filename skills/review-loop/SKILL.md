@@ -68,15 +68,17 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Check each finding and severity against its evidence. Reproduce submitted commands when possible, using the proof standard in [interrogate](../interrogate/SKILL.md). An author may dispute with evidence, but may not relabel a proven failure just to get clearance. A static code trace remains valid evidence when execution is impractical.
+Check each finding and severity against its evidence. Reproduce submitted commands when possible, using the proof standard in [interrogate](../interrogate/SKILL.md). An author may dispute with evidence, but may not drop or downgrade a proven failure to get clearance. Only the reviewer confirms that a finding is resolved or unrelated to the candidate. A static code trace remains valid evidence when execution is impractical.
+
+A defect caused by the candidate or an unmet requirement cannot be declined as out of scope. Fix it within the authorized scope or undo the change that caused it. Otherwise keep it open. The user or target policy may explicitly accept a named open finding for the current candidate, subject to all other required checks and review steps. Record that acceptance separately from a fix or reviewer clearance.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
   that fails without the fix, if intent needs it.
-- Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Disagree: say why, with evidence (file:line, test, output). Keep it open until the reviewer resolves the dispute or the user or target policy accepts it.
+- Unrelated issue or nit: propose a decline in one line and list it as follow-up. The reviewer confirms that the decline does not hide a candidate-caused defect or unmet requirement.
 
-Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
+Retain every finding ID in the ledger with its author response, reviewer status, and any explicit acceptance. Re-run checks and `git diff --shortstat <base>`. If
 review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
@@ -85,22 +87,24 @@ Start one only if budget remains and a blocker or should is open, the candidate
 changed, or approval does not cover the current candidate. Use the saved native reviewer ID or the target's supported follow-up route. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer to check open IDs and the changed candidate content, including task rules.
-Mark each old id `resolved` or `still open: <reason>`.
+Ask the reviewer to mark each old id `resolved` or `still open: <reason>`. An accepted open finding remains open in the ledger.
 
 ## 5. Stop and ship
 
 Agreed: APPROVE bound to the current candidate's commit and tree or recorded local snapshot, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
+no concern of your own. An explicit acceptance under section 3 can permit a handoff with named findings still open, but is not APPROVE. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
-Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
+Do not push during the loop. Push after agreement or an allowed acceptance under section 3 only if the user asked
+to push, ship, or update the PR. If you push an approved candidate to a PR, add above the model
 blurb:
 
 `Reviewed with review-loop: <N> rounds with <verified reviewer identity>. Candidate: <verified commit and tree or local snapshot>. Verdict: approved`.
 
 Use that receipt only when the agreement above covers the version being pushed. If the candidate changes before handoff, return to current-candidate verification.
+
+For a handoff with accepted open findings, report their IDs, the current candidate, and the explicit acceptance instead of the approved receipt.
 
 Add `on <effort>` only if verified.
 

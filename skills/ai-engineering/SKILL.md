@@ -29,6 +29,8 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 
 For ordinary scoped implementation, use the target's development path. Add architect when a design choice matters, tdd when a cheap regression path exists, and review-loop when independent review is requested or required. Use full-send or full-stop only when that endpoint is in the request. Do not turn a local edit into a PR workflow.
 
+For changes to shared helpers, public interfaces, schemas, or wire formats, use [blast-radius](../blast-radius/SKILL.md) and its downstream caller proof before declaring compatibility verified.
+
 Read-only questions and reviews remain read-only. A council or interrogate report does not itself authorize fixes. A multi-model comparison and an adversarial reproduction answer different questions. Neither requires running the other first.
 
 For verification, use [Prove It Works](../principle-prove-it-works/SKILL.md) and [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md) when their subject is relevant. The other supporting principles are linked from arena. Do not load a whole principle catalogue for every task.
