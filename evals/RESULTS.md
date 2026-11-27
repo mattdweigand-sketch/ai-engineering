@@ -9,6 +9,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Component metadata, links, provenance, and retained helper | Passed the prior package and independent source checks | Source checks do not prove agent behavior |
 | Pruned plain-file package | Package, map, whitespace, unchanged-file checks, and independent P1–P4 review passed after approved items 1 through 4 | Prior behavior tests were not rerun; prior receipt is in the [pruning audit](https://github.com/mattdweigand-sketch/ai-engineering/blob/9217a9160183cc9e918ba34bbad7796915119b0b/AUDIT.md) |
 | Finding closure and shared-interface proof routing | Package and independent A1–A2 review passed; one isolated task preserved reviewer closure and proved a real downstream caller | One task, no before/after instruction comparison; explicit acceptance was checked statically |
+| Repo discovery and pack identity | Package, metadata, 9 version tests, one Node task, and final B1–B2 and fixture-isolation review passed | Node task used the first candidate; later Git-isolation fixes have separate unit coverage |
 | Watcher decisions | Passed 8 synthetic tests | Live service responses, persistence, and locking are untested |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
@@ -17,7 +18,7 @@ This table is maintained from observed checks. Detailed results below retain the
 
 ## Structure and source checks
 
-- The package validator passed for 23 skills, peer links, source metadata, notices, and unchanged watcher bytes.
+- At the initial rebuild, the package validator passed for 23 skills, peer links, source metadata, notices, and unchanged watcher bytes.
 - At the initial rebuild, canonical skill metadata validation passed for all 23 skills. Codex UI metadata was later removed from the plain-file pack.
 - An independent verifier reproduced every original source-file hash and matched both MIT notices. Both original clones were clean at the pinned commits.
 
@@ -81,6 +82,18 @@ Agent `/root/closure_proof_task` used the pack from its root entry on an isolate
 A separate root check reproduced the final passes and replayed the new tests against the inherited broken producer, where they failed. The fixture's instructions, consumer, unrelated dirty note, Git baseline, and lack of remotes were preserved. The pack source stayed byte for byte unchanged during the task. Raw local records are in ignored `.checks/closure-proof-bzquku1z-oracle.json`. The task agent's optional installed discoverability check was unusable due to shell and binary errors; no pass is claimed for it.
 
 This is one local task, not a comparison with the earlier instructions. Explicit acceptance, unavailable caller proof, and release behavior received static review only. No live service, merge, or deployment was tested. Only the audit receipt and this result were updated after the checked source snapshot.
+
+## Repo discovery and pack identity
+
+Nine isolated version and fixture-isolation tests passed. They cover a matching local release tag, modified and untracked files, a later unreleased commit, absent tags, missing or invalid VERSION, missing Git, readback from another working directory, a copy nested in another Git repository, and inherited Git directory, worktree, index, and config overrides. Snapshot checks include the fixture's Git files and prove the readback made no file changes. The inherited-override case failed before the helper correction and passed afterward. A separate regression runs fixture setup with a foreign GIT_DIR and proves that repo stays unchanged. It failed before fixture Git commands were isolated and passed afterward.
+
+Agent `/root/node_discovery_task` started from the copied pack's root entry on a Node workspace with no agent instructions. It read repo-discovery, inferred npm from the lockfile, and found the affected package's scripts and CI job. CI named Node 24 and `packages/invoice` as the working directory. The host ran Node v24.22.3. npm version detection was unusable due to a binary error, so the agent used the documented direct CI commands, not a guessed replacement.
+
+`node --check src/invoice.cjs`, `node --test`, and `node scripts/build.cjs` passed from that workspace. The new quantity regression failed before the fix with `1174 !== 475`; both final tests passed. The real CLI and built module returned 475 for the agent's input. A separate root check reran the final tests and syntax check, confirmed CLI and built output of 1000 for another realistic input, and replayed the final tests against the original producer, where they failed. Only the permitted producer and test files changed, with derived build output. The dirty note, manifests, CI, baseline commit, no-remotes state, and instruction copy were preserved.
+
+The task recorded pack 0.1.0, source folder, and unknown revision, dirty state, and release match. It used the first frozen 46-file candidate `bd1636e6c1e9960823b24dc57d24a797f5228b2fc698450ce5cd1729e8c46b22`. The later helper correction strips inherited Git settings and is covered by the new unit regression. Raw task evidence is in ignored `.checks/node-discovery-qu_fj5j6-oracle.json`.
+
+The first independent review passed B1 and held B2 for the inherited Git override. The next pass accepted the helper and held release verification for inherited Git settings in fixture setup. The final independent pass returned PASS for B1, B2, and fixture isolation on the 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`, independently passing all nine tests, package, map, and whitespace checks. It found no remaining concrete defect. Only the audit receipt and evaluation status text were updated afterward. The optional installed discoverability checker could not execute its rg binary; its zero exit is not passing evidence. New public API names and types were reviewed directly. These are nine controlled version and fixture-isolation tests and one Node task on one agent host. Remote-URL execution and other agent products remain untested.
 
 ## Limits
 

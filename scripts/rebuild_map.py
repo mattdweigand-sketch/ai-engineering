@@ -20,7 +20,7 @@ def repository_source_paths(root: Path) -> list[Path]:
     for path in root.iterdir():
         if path.name == MAP_NAME:
             continue
-        if path.name == ".gitignore" or (not path.name.startswith(".") and path.suffix in {".md", ".json"}):
+        if path.name in {".gitignore", "VERSION"} or (not path.name.startswith(".") and path.suffix in {".md", ".json"}):
             if path.is_file():
                 paths.append(path)
     for area in SOURCE_AREAS:

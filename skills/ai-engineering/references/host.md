@@ -8,6 +8,14 @@ Use the target explicitly named by the user or clearly established in the projec
 
 Read the target's existing agent instructions and task router before changing its files. Follow pack links relative to the instruction file that contains them. Run project searches, Git commands, builds, and tests in the target project. When using a bundled helper, resolve its path from the pack while keeping the project working directory. If required instruction files cannot be read, report that gap rather than claiming to have applied them.
 
+When project guidance is missing or incomplete, use [repo-discovery](../../repo-discovery/SKILL.md) to fill the command and workspace gaps before implementation checks.
+
+## Pack identity
+
+Read VERSION at the pack root once per engineering task. For a local pack with Python, run `python3 <pack>/scripts/pack_version.py --json` from any directory. Record the pack version, source location, and available revision and dirty state once with the task's proof or handoff. Do not repeat it in every reply.
+
+Without the helper, read VERSION directly and record only identity the host exposes. For remote instructions, read VERSION from the same repository ref as the instructions and record that ref. If the version cannot be read, report it unknown. A folder copied inside a target project has no pack Git identity merely because the target uses Git. Treat its local edits as unverified. A version label alone does not prove that a copy matches a release.
+
 ## Scope
 
 The user's actual request, prior scoped grants, target repo instructions, and platform rules govern the work. These skills supply methods. They do not create new authority or override a required approval. Keep read-only requests read-only. Reuse an existing grant for the same action and scope instead of asking again.

@@ -272,5 +272,8 @@
         }
       ]
     }
+  ],
+  "local_components": [
+    "repo-discovery"
   ]
 }

@@ -1,6 +1,14 @@
 # Selection and overlap decisions
 
-Selected directly from the original pstack and tstack trees. These are source-based choices, not a measured claim that every selected method is best.
+Source components were selected directly from the original pstack and tstack trees. These are source-based choices, not a measured claim that every selected method is best. Locally authored additions are listed separately.
+
+## Local component
+
+| Component | Purpose |
+|---|---|
+| [repo-discovery](skills/repo-discovery/SKILL.md) | Find workspace and build, test, and lint commands when target guidance is missing or incomplete. |
+
+The pack's VERSION, readback helper, and update procedure are local additions. They do not replace the pinned upstream source records.
 
 ## Retained task components
 

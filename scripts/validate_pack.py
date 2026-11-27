@@ -11,6 +11,8 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from pack_version import read_pack_identity
+
 
 def markdown_navigation_text(content: str) -> str:
     """Exclude fenced examples so their sample links are not treated as dependencies."""
@@ -54,6 +56,17 @@ def check_engineering_collection(root: Path) -> list[str]:
         for source_file in row.get("source_files", []):
             if not re.fullmatch(r"[0-9a-f]{64}", source_file.get("sha256", "")):
                 errors.append(f"{name} has an invalid upstream file hash")
+    local_components = manifest.get("local_components", [])
+    if not isinstance(local_components, list):
+        errors.append("Source manifest local_components must be an array")
+        local_components = []
+    for name in local_components:
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+            errors.append("Source manifest has an invalid local component name")
+        elif name in expected:
+            errors.append(f"Duplicate source or local component {name}")
+        else:
+            expected.add(name)
     for name in ("pstack", "tstack"):
         if not re.fullmatch(r"[0-9a-f]{40}", manifest.get("sources", {}).get(name, {}).get("commit", "")):
             errors.append(f"Missing source commit for {name}")
@@ -110,6 +123,10 @@ def check_engineering_collection(root: Path) -> list[str]:
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     errors = check_engineering_collection(root)
+    try:
+        read_pack_identity(root)
+    except (OSError, ValueError) as error:
+        errors.append(f"Cannot read pack version: {error}")
     for name in ("AGENTS.md", "CONTEXT.md", "evals/CONTEXT.md"):
         path = root / name
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
@@ -127,7 +144,8 @@ def main() -> int:
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print("PASS 23 skills, local peer links, source metadata, notices, unchanged watcher bytes, and file-map freshness")
+    count = len(list((root / "skills").glob("*/SKILL.md")))
+    print(f"PASS {count} skills, pack version, local peer links, source metadata, notices, unchanged watcher bytes, and file-map freshness")
     print("Not checked: agent decisions, external link availability, Markdown anchors, or live GitHub state")
     return 0
 

@@ -8,22 +8,21 @@
 - Keep source commits, original hashes, and both MIT notices. [sources.json](sources.json) records upstream bytes, including metadata no longer shipped here. It is not the current file inventory.
 - Keep inspection routes and the generated [file map](FILE-MAP.md). [Evaluation results](evals/RESULTS.md) own check coverage and its limits.
 
-Resolved tuning history and earlier independent receipts remain in [Git history](https://github.com/mattdweigand-sketch/ai-engineering/blob/9217a9160183cc9e918ba34bbad7796915119b0b/AUDIT.md).
-
+Resolved tuning history and earlier independent receipts remain in [Git history](https://github.com/mattdweigand-sketch/ai-engineering/blob/b2a0d1b8c3c731600816783e21e03dd3b0843c24/AUDIT.md).
 
 ## Latest apply
 
-Scope is Matt's approved review-closure and downstream-proof changes against commit `9217a9160183cc9e918ba34bbad7796915119b0b`. The watcher is outside this change. Prior locations and quotes below refer to that commit.
+Scope is Matt's approved repo-discovery and pack-version changes against commit `b2a0d1b8c3c731600816783e21e03dd3b0843c24`. VERSION starts at 0.1.0, to be tagged at the final checked commit. This change preserves the watcher and existing source pins.
 
 | Finding | Bucket | Action | Prior location and evidence | Recommendation and applied change |
 |---|---|---|---|---|
-| A1 Keep caused defects open until resolved or accepted | Durable | retune | `skills/review-loop/SKILL.md`, Answer findings, “Out of scope or nit: decline in one line.” | Keep every ID, let the reviewer confirm resolution or irrelevance, and require a fix, revert, or explicit acceptance for an open candidate-caused defect. Updated the later-round, receipt, and full-send consumers. Acceptance is not reviewer approval. |
-| A2 Route shared interface changes to caller proof | Durable | retune | `skills/ai-engineering/SKILL.md`, ordinary implementation route, “Add architect when a design choice matters”; `skills/full-send/SKILL.md`, Proof, “Run the checks that the repo's CI runs” | Route shared helper, interface, schema, and wire-format changes through blast-radius in ordinary work and full-send. Blast-radius owns the real-caller proof requirement and its unproven outcome when that run is unavailable. |
+| B1 Discover missing project commands | Durable | retune | `skills/ai-engineering/SKILL.md`, ordinary implementation, “use the target's development path” | Added local repo-discovery and routed incomplete guidance to it. It records commands, directories, setup, evidence, and outcomes without treating discovery as execution authority. |
+| B2 Identify the pack and its copied releases | Reference | add provenance | `sources.json`, “sources”; no pack VERSION or copied-folder update route existed | Added VERSION, a read-only own-root readback, once-per-task identity in the host contract, update steps, and release-tag rules. Upstream records remain separate. Copied folders and unavailable Git data stay unverified. |
 
 ## Verification receipt
 
-The package validator, map check, and `git diff --check` passed. Independent verifier `/root/closure_proof_verifier` returned PASS for A1 and A2 on the 41-file snapshot `cbfa9bfff62e44a110af1750941bf48aa535ca082f3d97bf5356145210953cf8`. It checked the ordinary route, full-send and inherited full-stop, accepted-finding receipts, scope, and owner-consumer consistency. Watcher files, source manifest, and licenses match the prior commit.
+Package validation, new-skill metadata validation, whitespace checks, and nine isolated version and fixture-isolation tests passed. The first independent pass returned B1 PASS and B2 FAIL after reproducing inherited Git settings selecting the target repo for a nested copy. The new adverse test failed before the correction. Identity reads now discard inherited Git overrides while preserving PATH and disable optional Git writes. A second pass found the fixture setup inherited the same overrides. Its foreign-repository regression also failed before correction. Fixture writers now use a clean Git environment too.
 
-Agent `/root/closure_proof_task` completed one isolated local task. Its inherited producer test passed while the real caller failed. It restored compatibility within the two permitted files, ran three passing tests and the real caller, and retained S1 as author-fixed but open pending reviewer confirmation. A separate root check reran those tests and caller, proved the final tests fail against the broken producer, and confirmed the protected files, unrelated dirty note, baseline, remotes, and source pack were preserved.
+The Node task passed from a frozen copied pack. It discovered the workspace commands from manifests and CI, fixed only the two permitted files, and ran syntax, tests, build, and real callers. A separate root check reproduced the final passes, proved the new tests fail on the original bug, and checked scope and copied-pack preservation. It reported version 0.1.0 with the copy's Git identity unknown. The later Git-environment correction changes no discovery instruction and is covered by the new unit case.
 
-Only this receipt and the evaluation result were updated after the reviewed snapshot. These are static review and one isolated task, not a general improvement measurement. [Evaluation results](evals/RESULTS.md) own the evidence and limits.
+Independent verifier `/root/discovery_version_verifier` returned PASS for B1, B2, and fixture isolation on the final 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`. It independently passed all nine tests, package validation, map freshness, and whitespace checks, confirmed source pins, watcher, and licenses were preserved, and found no remaining owner-consumer conflict. Only this receipt and evaluation status text were updated after review. The release tag is created at the final commit after these checks. [Evaluation results](evals/RESULTS.md) own current coverage and its limits.

@@ -18,6 +18,8 @@ ai-engineering/
 ├── AGENTS.md       Start here
 ├── CONTEXT.md      Reading paths and file owners
 ├── FILE-MAP.md     Full file list with links
+├── VERSION         This pack's release version
+├── UPDATING.md     How to update checkouts and copied folders
 ├── skills/         Task router, engineering methods and source licenses
 ├── scripts/        Pack checks and file-map generation
 ├── evals/          Tests, results and known gaps
@@ -60,6 +62,20 @@ instructions within this project's rules.
 
 Copying files alone does not tell an agent to read them. Use the prompt or pointer above. The instruction folder remains separate from the files the task changes.
 
+## Version and updates
+
+[VERSION](VERSION) identifies this pack's release, separate from the upstream source versions. Read it once per task and include it with the task's proof or handoff.
+
+For a local checkout or copied folder, run the helper at that pack's path.
+
+```sh
+python3 /path/to/ai-engineering/scripts/pack_version.py --json
+```
+
+It reports the version and any Git identity belonging to the pack. Copied folders report local edits as unverified. Without Python, read VERSION directly. For repeatable remote use, replace `main` in the entry URL with the release tag `v<version>` and read all instruction files from that same ref.
+
+[UPDATING.md](UPDATING.md) covers updates, preserving local edits, and publishing a release.
+
 ## Components
 
 The [component router](skills/ai-engineering/SKILL.md) owns the task catalog. [SELECTION.md](SELECTION.md) explains the source and reason for each retained component. You can also ask the agent to read a specific component directly.
@@ -78,7 +94,7 @@ The source methods were selected by inspection. [Evaluation results](evals/RESUL
 python3 scripts/validate_pack.py
 ```
 
-This checks package structure, links, declared components, and source metadata. Agent runs and the bundled watcher are checked separately. The check does not authorize a release or enforce a GitHub gate.
+This checks package structure, links, declared components, source metadata, and the pack version. Agent tasks and helper behavior are checked separately. The check does not authorize a release or enforce a GitHub gate.
 
 The [check contract](evals/CONTEXT.md) names the commands, inputs, outputs, and limits. When file paths change, rebuild the generated index with `python3 scripts/rebuild_map.py --write` before checking the pack.
 

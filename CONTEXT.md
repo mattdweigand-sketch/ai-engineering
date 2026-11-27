@@ -13,6 +13,8 @@ This is an instruction library. Engineering methods stay in their existing skill
 | What is checked and what remains unknown? | [Current evidence](evals/RESULTS.md) | Detailed history unless its claim matters |
 | How do I run or extend the checks? | [Check contract](evals/CONTEXT.md) | Production systems and unrelated fixtures |
 | What rules govern the target project and tools? | [Host contract](skills/ai-engineering/references/host.md) | Other components until the task needs them |
+| How do I find missing build, test, or lint commands? | [Repo discovery](skills/repo-discovery/SKILL.md) | Unrelated packages and unsupported default commands |
+| Which pack release is this and how do I update it? | [VERSION](VERSION), then [Updating](UPDATING.md) | Upstream versions unless comparing source changes |
 | What changed in a tuning pass? | The relevant finding in [Audit](AUDIT.md), then its named files | Unrelated passes |
 
 ## File owners
@@ -24,12 +26,14 @@ This is an instruction library. Engineering methods stay in their existing skill
 | [skills/ai-engineering/SKILL.md](skills/ai-engineering/SKILL.md) | Engineering task selection |
 | `skills/<component>/SKILL.md` | That component's method and peer dependencies |
 | [Host contract](skills/ai-engineering/references/host.md) | Target binding, tools, permissions, evidence, and runtime state |
-| [sources.json](sources.json) | Pinned upstream commits and original file hashes |
+| [sources.json](sources.json) | Pinned upstream commits, original file hashes, and local component names |
+| [VERSION](VERSION) | This pack's release number |
+| [UPDATING.md](UPDATING.md) | Checkout and copied-folder updates and release tags |
 | [SELECTION.md](SELECTION.md) | Selection reasons and adaptations |
 | [evals/CONTEXT.md](evals/CONTEXT.md) | Check inputs, process, outputs, and review needs |
 | [evals/RESULTS.md](evals/RESULTS.md) | Maintained coverage and observed evaluation results |
 | [AUDIT.md](AUDIT.md) | Current tuning decisions, latest findings, and verification receipt |
-| `scripts/` | Deterministic pack checks and file-map generation |
+| `scripts/` | Deterministic pack checks, version readback, and file-map generation |
 | [FILE-MAP.md](FILE-MAP.md) | Generated filenames and links only |
 
 ## State
@@ -38,7 +42,7 @@ Instruction files define methods. Their presence does not mean a method has been
 
 Project run records use the target's state location under the [host contract](skills/ai-engineering/references/host.md). Pack-check scratch lives under ignored `.checks/`. It is not distributed. Do not start a run from an old scratch file merely because it exists.
 
-The generated map reads root Markdown and JSON files, `.gitignore`, and the `skills/`, `scripts/`, and `evals/` source trees. It excludes itself, hidden scratch, caches, and bytecode. It never writes coverage or approval state.
+The generated map reads root Markdown and JSON files, `.gitignore`, VERSION, and the `skills/`, `scripts/`, and `evals/` source trees. It excludes itself, hidden scratch, caches, and bytecode. It never writes coverage or approval state.
 
 ## Maintain this pack
 

@@ -9,6 +9,7 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 
 | Need | Component |
 |---|---|
+| Find workspace, build, test, or lint commands when guidance is missing | [repo-discovery](../repo-discovery/SKILL.md) |
 | Shape types, state, or interfaces before code | [architect](../architect/SKILL.md) |
 | Compare competing implementations or designs | [arena](../arena/SKILL.md) |
 | Explain runtime behavior | [how](../how/SKILL.md) |
@@ -27,7 +28,7 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 | Prepare an authorized change for the user to merge | [full-stop](../full-stop/SKILL.md) |
 | Format a reply the user authorized | [leaving-pr-comments](../leaving-pr-comments/SKILL.md) |
 
-For ordinary scoped implementation, use the target's development path. Add architect when a design choice matters, tdd when a cheap regression path exists, and review-loop when independent review is requested or required. Use full-send or full-stop only when that endpoint is in the request. Do not turn a local edit into a PR workflow.
+For ordinary scoped implementation, use the target's development path. When its guidance is missing or incomplete, first use [repo-discovery](../repo-discovery/SKILL.md) to find the relevant commands. Add architect when a design choice matters, tdd when a cheap regression path exists, and review-loop when independent review is requested or required. Use full-send or full-stop only when that endpoint is in the request. Do not turn a local edit into a PR workflow.
 
 For changes to shared helpers, public interfaces, schemas, or wire formats, use [blast-radius](../blast-radius/SKILL.md) and its downstream caller proof before declaring compatibility verified.
 

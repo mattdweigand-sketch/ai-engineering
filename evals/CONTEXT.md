@@ -17,6 +17,7 @@ Do not load customer records, production credentials, unrelated project data, or
 |---|---|---|
 | Paths, links, metadata, or retained helper | `python3 scripts/validate_pack.py` from the pack root | Component structure, local links, source metadata, notices, retained helper bytes, and file-map freshness |
 | Regenerated file inventory | `python3 scripts/rebuild_map.py --check` from the pack root | The generated file list matches its declared sources without writing |
+| Pack version readback | `python3 evals/test_pack_version.py` from the pack root | Own-root Git identity, nested copies, version errors, and read-only behavior in isolated fixtures |
 | Watcher decision behavior | `python3 evals/test_pr_wait.py` from the pack root | Synthetic watcher paths; this writes only test scratch under `.checks/` |
 | An instruction or reading-path change | Follow the changed route from AGENTS.md in a separate context and isolated fixture | The observed task and boundaries, within that sample |
 | A skill-tune apply | Independent verifier under Matt's skill-tune workflow | Disposition of the actual findings and affected owner-consumer relationships |
