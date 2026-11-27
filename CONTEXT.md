@@ -25,11 +25,10 @@ This is an instruction library. Engineering methods stay in their existing skill
 | `skills/<component>/SKILL.md` | That component's method and peer dependencies |
 | [Host contract](skills/ai-engineering/references/host.md) | Target binding, tools, permissions, evidence, and runtime state |
 | [sources.json](sources.json) | Pinned upstream commits and original file hashes |
-| [SELECTION.md](SELECTION.md) | Selection reasons, adaptations, and source-line preservation |
+| [SELECTION.md](SELECTION.md) | Selection reasons and adaptations |
 | [evals/CONTEXT.md](evals/CONTEXT.md) | Check inputs, process, outputs, and review needs |
 | [evals/RESULTS.md](evals/RESULTS.md) | Maintained coverage and observed evaluation results |
-| [AUDIT.md](AUDIT.md) | Tuning findings, their dispositions, and independent receipts |
-| [CHANGES.md](CHANGES.md) | Authored path-change history |
+| [AUDIT.md](AUDIT.md) | Current tuning decisions, latest findings, and verification receipt |
 | `scripts/` | Deterministic pack checks and file-map generation |
 | [FILE-MAP.md](FILE-MAP.md) | Generated filenames and links only |
 

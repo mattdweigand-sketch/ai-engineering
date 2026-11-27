@@ -7,6 +7,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Area | Last observed evidence | Limit |
 |---|---|---|
 | Component metadata, links, provenance, and retained helper | Passed the prior package and independent source checks | Source checks do not prove agent behavior |
+| Pruned plain-file package | Package, map, whitespace, unchanged-file checks, and independent P1–P4 review passed after approved items 1 through 4 | Prior behavior tests were not rerun; latest receipt is in [AUDIT.md](../AUDIT.md) |
 | Watcher decisions | Passed 8 synthetic tests | Live service responses, persistence, and locking are untested |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
@@ -16,8 +17,8 @@ This table is maintained from observed checks. Detailed results below retain the
 ## Structure and source checks
 
 - The package validator passed for 23 skills, peer links, source metadata, notices, and unchanged watcher bytes.
-- Canonical metadata validation passed for all 23 skills.
-- An independent verifier reproduced every original source-file hash and every retained-line percentage, and matched both MIT notices. Both original clones were clean at the pinned commits.
+- At the initial rebuild, canonical skill metadata validation passed for all 23 skills. Codex UI metadata was later removed from the plain-file pack.
+- An independent verifier reproduced every original source-file hash and matched both MIT notices. Both original clones were clean at the pinned commits.
 
 ## Synthetic watcher checks
 
@@ -33,9 +34,9 @@ This table is maintained from observed checks. Detailed results below retain the
 
 The first independent post-apply pass returned FAIL on two stale sibling rules. V1 concerned Markdown edits skipping current review. V2 concerned unresolved findings being ignored after a later push. The second independent pass cleared V2 and found that V1's initial correction had left code-only scope and clearance rules later in review-loop. That full chain was corrected throughout scope, follow-up, agreement, and handoff.
 
-A fresh pass by `/root/fresh_pack_final_verifier` returned PASS for F1-F10, V1, and V2. It reran the package validator, checked the affected contracts and peer references, and independently reproduced review-loop's retained 49 of 87 original body lines, rounded to 56%. Prior unchanged-source evidence was reused explicitly.
+A fresh pass by `/root/fresh_pack_final_verifier` returned PASS for F1-F10, V1, and V2. It reran the package validator and checked the affected contracts and peer references. Prior unchanged-source evidence was reused explicitly.
 
-The checked snapshot was `ad88051836f20a0cb2024341b668138226c906a6135329da8d380f8da04289bf`. At the original rebuild handoff, only this result and its audit receipt were appended after verification. The full disposition is in [AUDIT.md](../AUDIT.md).
+The checked snapshot was `ad88051836f20a0cb2024341b668138226c906a6135329da8d380f8da04289bf`. At the original rebuild handoff, only this result and its audit receipt were appended after verification. The full disposition is in the [pre-pruning audit](https://github.com/mattdweigand-sketch/ai-engineering/blob/41539cf005fb2dfd57a1ac9a4780b69d5798026b/AUDIT.md).
 
 ## Copy-or-point instruction use
 
@@ -62,7 +63,7 @@ The inspection change adds a root context map, generated file index, check contr
 
 The package validator and whitespace check passed. The ICM helper passed for the root AGENTS.md and CONTEXT.md, with zero pipeline stages. The package validator separately checks the evaluation contract's required sections. These are structure checks, not a run of every engineering method.
 
-Six isolated index checks passed. The checks establish that a copied pack resolves its own source root from another working directory, check mode writes nothing, new or removed source paths make the index stale until an explicit rebuild, private scratch and caches stay out, a missing map is not silently created by checking, and a linked source path is rejected. Map bytes matched in a copy with no Git metadata. The generated map lists 59 source files and excludes itself.
+Six isolated index checks passed. The checks establish that a copied pack resolves its own source root from another working directory, check mode writes nothing, new or removed source paths make the index stale until an explicit rebuild, private scratch and caches stay out, a missing map is not silently created by checking, and a linked source path is rejected. Map bytes matched in a copy with no Git metadata. At that pre-pruning snapshot, the generated map listed 59 source files and excluded itself.
 
 Independent verifier `/root/icm_inspection_verifier` returned PASS for I1-I4 and the root walk. The available routes found bounded review, selection, exact source identity, current evidence, and the check contract within the entry and two further reads per branch. It explored adjacent review methods and the host contract afterward to inspect the required inputs, outputs, and human decision boundaries.
 

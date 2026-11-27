@@ -48,33 +48,4 @@ Five short pstack leaves remain intact so their owning skills can link to the ac
 
 ## Provenance
 
-Original file paths, commits, and SHA-256 hashes are in [sources.json](sources.json). Both MIT notices travel with the collection. [AUDIT.md](AUDIT.md) records the skill-tune changes and verification.
-
-## Retained source lines
-
-These counts compare unchanged nonblank body lines with each original. They measure preservation, not skill quality. The common host pointer and frontmatter are excluded.
-
-| Component | Original body lines retained |
-|---|---|
-| architect | 67% |
-| arena | 65% |
-| benchmark-checklist | 83% |
-| blast-radius | 93% |
-| how | 75% |
-| why | 100% |
-| interrogate | 79% |
-| tdd | 100% |
-| principle-separate-before-serializing-shared-state | 100% |
-| principle-laziness-protocol | 100% |
-| principle-redesign-from-first-principles | 100% |
-| principle-prove-it-works | 100% |
-| principle-test-behavior-not-implementation | 100% |
-| babysit-pr | 79% |
-| council | 75% |
-| file-pr | 77% |
-| full-send | 54% |
-| full-stop | 72% |
-| leaving-pr-comments | 32% |
-| modernize | 96% |
-| review-loop | 56% |
-| takeover | 90% |
+Original file paths, commits, and SHA-256 hashes are in [sources.json](sources.json). These describe the upstream sources, including metadata no longer shipped here. [FILE-MAP.md](FILE-MAP.md) lists the current files. Both MIT notices travel with the collection. [AUDIT.md](AUDIT.md) records the skill-tune changes and verification.
