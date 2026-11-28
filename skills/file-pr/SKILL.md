@@ -1,15 +1,13 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+description: Open or update a concise hosted pull request or merge request.
 ---
 
 # File PR
 
 Read the [host contract](../ai-engineering/references/host.md) before using this component.
 
-Before filing, check whether a PR for this branch already exists. Review the
-diff locally against the base branch (usually `origin/main`) to make sure its
-contents match the goal.
+Bind the hosted destination and source under the host contract, including fork identity when applicable. Read the current target and review the scoped diff against the resolved base. Find an existing request with matching source and target before creating another. An existing request to another target is a different destination.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
@@ -43,10 +41,9 @@ If model identity is unavailable, name the harness without guessing a model.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
-Use the target repo's required draft or ready state, accounting for when its review bots run. If no policy chooses, open a ready PR only when the requested work is ready for review. If `gh pr create` fails
-because the GraphQL rate limit is used up, open it through REST with
-`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
-to babysit it, continue with the [babysit-pr](../babysit-pr/SKILL.md) skill.
+Use the target repo's required draft or ready state, accounting for when review bots run. If there is no policy, open a ready request only when the work is ready for review. Use the [GitHub route](../ai-engineering/references/github.md) on GitHub or the selected project's documented request tools on another host. For Full Stop, check its automatic-integration controls before writing.
+
+Read back the request ID, URL, source, target, head, and draft status. After an uncertain write, verify existing state before retrying. If the user asks you to watch the request, follow [Babysit PR](../babysit-pr/SKILL.md).
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the [leaving-pr-comments](../leaving-pr-comments/SKILL.md) skill.

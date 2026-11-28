@@ -11,6 +11,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Finding closure and shared-interface proof routing | Package and independent A1–A2 review passed; one isolated task preserved reviewer closure and proved a real downstream caller | One task, no before/after instruction comparison; explicit acceptance was checked statically |
 | Repo discovery and pack identity | Package, metadata, 9 version tests, one Node task, and final B1–B2 and fixture-isolation review passed | Node task used the first candidate; later Git-isolation fixes have separate unit coverage |
 | Watcher decisions | Passed 8 synthetic tests | Live service responses, persistence, and locking are untested |
+| Full Send and Full Stop route portability | Local Git task passed with a real fast-forward. GitHub and GitLab-style simulations passed | Hosted service writes, remote queues, and approval signals were simulated |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
 | Inspection routes, area contracts, and generated file map | Package and ICM root checks, 6 synthetic index checks, and independent root walk passed | Structure and navigation do not prove task judgment or live behavior |
@@ -25,6 +26,16 @@ This table is maintained from observed checks. Detailed results below retain the
 ## Synthetic watcher checks
 
 `python3 evals/test_pr_wait.py` passed 8 tests. These cover merged and closed states, failed and missing required checks, stable green checks, missing upstream bot review, conflicts, and rejected PR arguments. Service responses are synthetic and persistence is redirected into ignored test scratch. Python 3.9.6 ran the retained helper successfully.
+
+## Full Send and Full Stop route portability
+
+The portability run started from AGENTS.md on the working pack based on `55b9a7c`. Pack validation and map freshness passed. Nine version tests and eight retained watcher tests passed. The source pins, licenses, and watcher bytes matched the previous revision.
+
+- **Local Git.** An isolated task with no remotes reproduced the quantity bug using `python3 -B verify.py` and passed after the fix. A separate reviewer inspected the exact candidate and replayed the regression on the original code. Full Stop left `delivery` at `6cda75b`. A dirty linked worktree blocked integration and preserved its marker. A separate pending-approval case preserved the same target despite passing checks and independent review. With the clean target checkout and all gates met, Full Send fast-forwarded exactly to reviewed commit `1ded2cc`, and the final check passed.
+- **GitHub simulation.** The task reused PR 42 for the named `forge` remote and `delivery` branch, reproduced failing CI, proved and reviewed the fix, applied a guarded update, watched CI and approval, and confirmed the merge after a simulated queue transition. A separate green, mergeable request with an advanced target stayed open. When the queue readback showed a merge of a different source revision, the task reported the mismatch and withheld confirmation for the reviewed commit. Full Stop left another request unchanged when it could not disable automatic merge.
+- **GitLab-style simulation.** The task used the project's documented simulator, verified the current pipeline, approval, target and mergeability, and confirmed the merge. It reconciled ambiguous create and merge responses with readback and performed each write only once. The simulator used different status fields from the GitHub fixture.
+
+Hosted runs used simulated request, review, check and merge states with no GitHub CLI or network calls. The run did not verify live provider behavior, production access, or every project-specific route.
 
 ## Independent agent tasks
 
@@ -99,4 +110,4 @@ The first independent review passed B1 and held B2 for the inherited Git overrid
 
 No live GitHub action, production change, installation, or general model-quality comparison is part of these tests.
 
-Watcher persistence and locking, installed skill discovery, multi-provider routing, merge queues, and complete multi-round release flows remain untested. The two isolated agent tasks show those task outcomes, not a general advantage over either original pack. The agent tools exposed task identities but no independently verified model version, so no model-specific result is claimed.
+Watcher persistence and locking, installed skill discovery, multi-provider review routing, live merge queues, and complete live release flows remain untested. The isolated agent tasks establish the observed outcomes for their fixtures. The agent tools exposed task identities without an independently verified model version.

@@ -20,15 +20,15 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 | Run an adversarial review with proven failures | [interrogate](../interrogate/SKILL.md) |
 | Review, fix, and verify within a round budget | [review-loop](../review-loop/SKILL.md) |
 | Request several review perspectives | [council](../council/SKILL.md) |
-| Open or update a pull request | [file-pr](../file-pr/SKILL.md) |
+| Open or update a hosted change request | [file-pr](../file-pr/SKILL.md) |
 | Follow CI and review feedback | [babysit-pr](../babysit-pr/SKILL.md) |
 | Finish another branch or PR | [takeover](../takeover/SKILL.md) |
 | Reassess and update an old PR | [modernize](../modernize/SKILL.md) |
-| Carry an authorized change through merge | [full-send](../full-send/SKILL.md) |
-| Prepare an authorized change for the user to merge | [full-stop](../full-stop/SKILL.md) |
+| Carry an authorized local or hosted change through merge | [full-send](../full-send/SKILL.md) |
+| Prepare a local or hosted change for the user to merge | [full-stop](../full-stop/SKILL.md) |
 | Format a reply the user authorized | [leaving-pr-comments](../leaving-pr-comments/SKILL.md) |
 
-For ordinary scoped implementation, use the target's development path. When its guidance is missing or incomplete, first use [repo-discovery](../repo-discovery/SKILL.md) to find the relevant commands. Add architect when a design choice matters, tdd when a cheap regression path exists, and review-loop when independent review is requested or required. Use full-send or full-stop only when that endpoint is in the request. Do not turn a local edit into a PR workflow.
+For ordinary scoped implementation, use the target's development path. When its guidance is missing or incomplete, first use [repo-discovery](../repo-discovery/SKILL.md) to find the relevant commands. Add architect when a design choice matters, tdd when a cheap regression path exists, and review-loop when independent review is requested or required. Use full-send or full-stop only when that endpoint is in the request. Hosted writes require the user's authorized endpoint and the target's permission.
 
 For changes to shared helpers, public interfaces, schemas, or wire formats, use [blast-radius](../blast-radius/SKILL.md) and its downstream caller proof before declaring compatibility verified.
 

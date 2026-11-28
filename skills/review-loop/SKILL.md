@@ -29,16 +29,15 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Find the base after `git fetch origin`:
+Use the resolved target tip, candidate head, and diff base from the [host contract](../ai-engineering/references/host.md#integration-evidence) when called by an integration workflow. Verify those inputs before review. For standalone work:
 
-- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
-- Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
-  the user names, or `HEAD` for uncommitted changes only. For an unborn repo, identify the local files and their content hashes rather than inventing a commit.
+- Hosted request: read the request through its bound service to verify the source, current head, and target. Refresh the target via the selected remote, then use its merge base with the candidate. Check out a branch only if clean. Verify the candidate matches the request head or is ahead only by the scoped change.
+- Local review: use the base the user names or the project's unambiguous configured review target. Use a local ref for a local target. Refresh a remote base only when the selected target requires it. Use the merge base for a target-branch diff. For an uncommitted-only review with no other base, use `HEAD`. For an unborn repo, identify scoped files and hashes without inventing a commit.
+
+Record the target tip separately from the diff base. If either changes during review, refresh the candidate and give the reviewer the updated base and diff. Earlier approval only covers the revision and scope actually reviewed.
 
 The candidate is base to working tree in those paths, with untracked files. It includes code, instructions, configuration, and task rules. A Markdown-only policy edit is part of the candidate.
-Use one diff command all rounds. Freeze the candidate during each round and bind each verdict to its commit and tree or recorded local snapshot. Any changed candidate needs fresh verification before shipping. State intent and out-of-scope in 1-2
+Use the same diff method across rounds. Freeze the candidate during each round and bind each verdict to its commit and tree or recorded local snapshot. Any changed candidate needs fresh verification before shipping. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
@@ -85,7 +84,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 Start one only if budget remains and a blocker or should is open, the candidate
 changed, or approval does not cover the current candidate. Use the saved native reviewer ID or the target's supported follow-up route. Send the round 1 brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
+the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the current base
 diff, and the change since last round. Tell the reviewer to check open IDs and the changed candidate content, including task rules.
 Ask the reviewer to mark each old id `resolved` or `still open: <reason>`. An accepted open finding remains open in the ledger.
 

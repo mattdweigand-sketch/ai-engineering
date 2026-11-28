@@ -1,37 +1,23 @@
 ---
 name: full-send
-description: Carry a scoped engineering change through proof, review, and a merged pull request when the user clearly requests full send.
+description: Carry a scoped engineering change through proof, review, and authorized integration in a local or hosted Git repository when the user clearly requests full send.
 ---
 
 # Full Send
 
 Read the [host contract](../ai-engineering/references/host.md) before using this component.
 
-When the user clearly requests full send for this engineering change, own the requested path from its current state to a merged PR. Do not infer that request from unrelated uses of the phrase.
-
-## Scope and testing
-
-The user's actual request and the target repo's rules define the grant. A clear request to take this change through a merged PR includes those scoped steps when the target permits them. This skill does not override a required approval, expand testing access, authorize production changes, or grant a history rewrite on another branch. Resolve only genuinely missing authority and reuse grants already given for this task.
-
-Use the proof methods the change needs within that scope. Follow the repo's commands, isolation, and permission rules. If proof requires an action outside the grant, report the missing action and wait rather than weakening the proof claim.
+Use Full Send when the user clearly asks for it or asks to take a scoped change through integration. Resolve the route and authorized endpoint under the host contract. A clear request to merge includes the necessary scoped steps when project policy permits them. Reuse authorization already given for the task. Required approvals, testing permissions, production actions, and branch history rules still apply.
 
 ## Steps
 
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first. Update against the current base before proof and review when the target process requires it.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use [review-loop](../review-loop/SKILL.md) to verify changes.
-4. **File the PR** with [file-pr](../file-pr/SKILL.md). Add one short line on proof. If a base update changes the reviewed candidate, rerun affected proof and independent verification before shipping.
-5. **Babysit the PR** with [babysit-pr](../babysit-pr/SKILL.md). Fix real findings and CI
-   failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
-
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. Use the native watcher when available. If you stop before merge, release a native watch when the host requires it.
+1. **Bind the target.** Resolve the source, target branch, route, and required checks, reviews, and approvals. For a hosted request, check for an existing matching request and read its current state.
+2. **Finish and prove the change.** Start from the correct project branch. If on the integration branch, first move the scoped work to a candidate branch without disturbing unrelated changes. Update against the current target as required. Make the smallest change that works and get proof for the candidate.
+3. **Review and fix.** Use [Review Loop](../review-loop/SKILL.md) with the resolved target tip, diff base, and candidate. Make a scoped candidate commit before integration and obtain review covering that commit. Fix verified findings within the loop budget.
+4. **Prepare or submit.** On the [local route](../ai-engineering/references/local-git.md), keep the candidate on its branch and record the proof. On a hosted route, use [File PR](../file-pr/SKILL.md) to open or update the request and verify its head. For Full Stop, apply its automatic-integration controls before work on an existing request and before each hosted update.
+5. **Resolve remaining gates.** Use [Babysit PR](../babysit-pr/SKILL.md) for hosted CI and review. For external checks on a local route, use the project's documented runner and status tool. Verify new failures before changing the candidate. Rerun affected proof and obtain current review before a scoped push or integration. Stay with actionable or pending results until the gate clears or a real blocker needs the user. Release owned watches on handoff.
+6. **Read back and integrate.** Apply the merge gate below. Route the authorized integration through local Git, the [GitHub route](../ai-engineering/references/github.md), or the target's documented hosted tool. [Full Stop](../full-stop/SKILL.md) replaces integration with a handoff.
+7. **Confirm and report.** Verify the exact resulting destination. Give the user the branch or request link, resulting revision, proof, reviewer outcome, and material decisions. If blocked, report the candidate, remaining gate, and next required action.
 
 ## Proof
 
@@ -53,24 +39,17 @@ Ask the user.
 
 ## Merge gate
 
-Full confidence means all of these are true on the latest commit:
+Read back the target and candidate immediately before integration or handoff. All applicable conditions must hold:
 
-- Your proof covers every change in the diff.
-- Required checks are green.
-- Required reviews have finished, and actionable findings meet [review-loop's closure rules](../review-loop/SKILL.md#3-answer-findings) for the current candidate.
-- No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
-
-Merge with the method the repo uses. Check the allowed methods and recent merged
-PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
-PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. A bot request is evidence to assess. Never dismiss a target-required human review because of model confidence.
+- Proof covers the final diff. Required checks passed for the current revision or applicable integration candidate. Pending, failed, and unknown results cannot clear the gate.
+- Independent review covers the current candidate. Actionable findings meet [Review Loop's closure rules](../review-loop/SKILL.md#3-answer-findings). Required reviews and approvals are complete, and no human review still requests changes.
+- The candidate is up to date with the configured integration target. On hosted routes, verify mergeability as well as the target tip, even when the service has no freshness rule or queue. If the target advances, refresh the candidate under project history rules and rerun affected proof, review, and checks before retrying.
+- The route can apply the allowed integration method to the verified candidate under the project's branch rules. Use a revision guard when available. If the operation cannot safely be tied to that candidate, report the blocker. Keep a required queue and wait until the host confirms the request merged. Never bypass branch protection or treat an accepted queue entry as a completed merge.
 
 ## Asking the user
 
 Use the host's available question or handoff tool when one exists, so a real blocker stays visible. Do not call an upstream tool name that the current host does not expose. Put all the context in the question:
-the PR link, what blocks you, and the options with your recommendation first.
+the destination or request link, what blocks you, and the options with your recommendation first.
 
 Ask only when you cannot continue alone:
 
@@ -80,11 +59,10 @@ Ask only when you cannot continue alone:
   changing things outside the repo, closing a PR, or force-pushing any other
   branch.
 - The goal is ambiguous in a way that changes the result.
-- Another PR makes this one obsolete.
+- Another change makes this one obsolete.
 
 Decide everything else yourself with sensible defaults, and list those decisions
 in the report.
 
 If no question tool is available, or the tool returns no answer, take the safe
-path: leave the PR open and unmerged, and start your final message with the
-question.
+path: leave the candidate unintegrated and state the blocking question up front.

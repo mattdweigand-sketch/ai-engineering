@@ -22,9 +22,9 @@ The pack's VERSION, readback helper, and update procedure are local additions. T
 | [why](skills/why/SKILL.md) | pstack | Keep historical intent grounded in commits and discussions. | Body preserved apart from the shared host pointer. |
 | [interrogate](skills/interrogate/SKILL.md) | pstack | Keep adversarial reproductions and verification of findings. | Linked arena, removed a cosmetic restatement dependency, and used available reviewer settings. |
 | [tdd](skills/tdd/SKILL.md) | pstack | Keep a cheap failing-before check and the practical-test exception. | Body preserved apart from the shared host pointer. |
-| [babysit-pr](skills/babysit-pr/SKILL.md) | tstack | Keep the real event watcher, feedback triage, restart state, and check readback. | Documented vendor limits, kept target-required reviews binding, and scoped external replies. |
+| [babysit-pr](skills/babysit-pr/SKILL.md) | tstack | Keep the real event watcher, feedback triage, restart state, and check readback. | Separated the GitHub watcher from hosted feedback triage and kept target-required reviews and permissions binding. |
 | [council](skills/council/SKILL.md) | tstack | Keep requested multi-provider perspectives and visible disagreement. | Shared the bounded review-loop budget; kept read-only review separate from authorized fixes. |
-| [file-pr](skills/file-pr/SKILL.md) | tstack | Keep problem-first descriptions, existing-PR checks, proof, and privacy. | Followed the target's draft policy and linked peer skills. |
+| [file-pr](skills/file-pr/SKILL.md) | tstack | Keep problem-first descriptions, existing-PR checks, proof, and privacy. | Bound source and target before submission, kept draft policy, and moved GitHub commands into its route. |
 | [full-send](skills/full-send/SKILL.md) | tstack | Keep the complete proof, review, PR, watch, and merge workflow when requested. | Removed blanket testing overrides and confidence-based gate dismissal; linked finding closure and shared-interface proof; recheck a changed candidate. |
 | [full-stop](skills/full-stop/SKILL.md) | tstack | Keep the explicit ready-but-unmerged endpoint and auto-merge checks. | Narrowed the trigger and removed inherited blanket grants. |
 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | tstack | Keep verified identity, code evidence, privacy, and posting readback. | Left the comment format to the user and target repo. |
@@ -40,7 +40,7 @@ Five short pstack leaves remain intact so their owning skills can link to the ac
 
 - tstack sol-loop owns the bounded fix-and-review cycle as review-loop. pstack interrogate owns adversarial attempts and rerunning claimed reproductions. Neither duplicates the other's full process.
 - pstack arena compares candidate artifacts. tstack council collects review perspectives. They remain separate because their outputs differ.
-- tstack full-send and full-stop reuse the same PR pipeline and keep different endpoints. The host contract owns scope and permission handling.
+- tstack full-send and full-stop share readiness checks for local and hosted Git. The host contract resolves the integration route and owns scope and permission handling.
 - Planning, debugging, and testing remain pstack components. PR creation, takeover, updates, and watching remain tstack components.
 
 ## Not selected

@@ -13,6 +13,7 @@ This is an instruction library. Engineering methods stay in their existing skill
 | What is checked and what remains unknown? | [Current evidence](evals/RESULTS.md) | Detailed history unless its claim matters |
 | How do I run or extend the checks? | [Check contract](evals/CONTEXT.md) | Production systems and unrelated fixtures |
 | What rules govern the target project and tools? | [Host contract](skills/ai-engineering/references/host.md) | Other components until the task needs them |
+| How does a change land in a local or hosted repo? | [Full Send](skills/full-send/SKILL.md) and the [integration route](skills/ai-engineering/references/host.md#integration-route) | Other host routes |
 | How do I find missing build, test, or lint commands? | [Repo discovery](skills/repo-discovery/SKILL.md) | Unrelated packages and unsupported default commands |
 | Which pack release is this and how do I update it? | [VERSION](VERSION), then [Updating](UPDATING.md) | Upstream versions unless comparing source changes |
 | What changed in a tuning pass? | The relevant finding in [Audit](AUDIT.md), then its named files | Unrelated passes |

@@ -29,12 +29,24 @@ Independent verifier `/root/discovery_version_verifier` returned PASS for B1, B2
 
 ## Full Send portability proposal
 
-The [spec](FULL-SEND-SPEC.md) and [README](README.md) describe the proposed refactor and present support. These are documentation changes. The component changes in this table are proposed.
+The documentation-only proposal is archived in [v0.1.1](https://github.com/mattdweigand-sketch/ai-engineering/blob/v0.1.1/FULL-SEND-SPEC.md). The table records the original findings.
 
 | Finding | Bucket | Action | Location and evidence | Recommendation |
 |---|---|---|---|---|
-| FS1 Separate the workflow from hosted commands | Durable | retune | [Full Send merge gate](skills/full-send/SKILL.md#merge-gate), “GitHub reports it as mergeable” | Resolve the integration route in the host contract. Preserve the GitHub behavior in its route and define equivalent evidence for local and other hosted routes. |
-| FS2 Resolve the review base from the target | Durable | retune | [Review Loop scope](skills/review-loop/SKILL.md#1-scope), “Find the base after `git fetch origin`” | Pass the resolved target and candidate to Review Loop. Preserve standalone local review with an explicit base or scoped snapshot. |
-| FS3 State current release coverage | Reference | add provenance | [Full Send steps](skills/full-send/SKILL.md#steps), “Babysit the PR” | Keep GitHub as the documented current release route and link the local and other-host work as a proposal. |
+| FS1 Separate the workflow from hosted commands | Durable | retune | v0.1.1 Full Send merge gate, “GitHub reports it as mergeable” | Resolve the integration route in the host contract. Preserve the GitHub behavior in its route and define equivalent evidence for local and other hosted routes. |
+| FS2 Resolve the review base from the target | Durable | retune | v0.1.1 Review Loop scope, “Find the base after `git fetch origin`” | Pass the resolved target and candidate to Review Loop. Preserve standalone local review with an explicit base or scoped snapshot. |
+| FS3 State current release coverage | Reference | add provenance | v0.1.1 Full Send steps, “Babysit the PR” | Keep GitHub as the documented current release route and link the local and other-host work as a proposal. |
 
 The first independent review held FS1 because the proposed GitHub route relied on host checks or a queue for target freshness. The spec now requires an explicit check of the configured target tip and includes a no-queue fixture. Independent verifier `/root/full_send_spec_recheck` passed FS1–FS3 on spec SHA-256 `25667173fdbc6d3af0b79c5a383728eca9468fee9f2ccb57f965ade68bff0600`. Pack, map, whitespace, and local link checks passed. The verifier walked the current GitHub route from the entry point. This receipt covers documentation and navigation. The proposed routes and live services were not exercised.
+
+## Full Send portability implementation
+
+| Finding | Disposition |
+|---|---|
+| FS1 | Implemented common readiness and route selection. The local reference owns fast-forward and ref readback. The GitHub reference owns provider tools and the existing watcher. Other hosted routes use documented project tools. |
+| FS2 | Review Loop uses the bound candidate and diff base for integration, with standalone local, remote, and unborn repository paths. |
+| FS3 | The README describes the active routes and links to measured coverage. The proposal is archived in the released tag. |
+
+Independent verifier `/root/portability_verifier` passed FS1–FS3 on snapshot `2bc907f349c5161e5cc7703ce99955643073ff73d32f5c837d8bf464f0a72fe8`, before this receipt was added. It confirmed the hosted authorization boundary, the github.com watcher binding and queue wait, the source revision check after merge, and the evidence limits. Pack validation, map freshness, whitespace, 9 version tests, and 8 watcher tests passed. [Evaluation results](evals/RESULTS.md#full-send-and-full-stop-route-portability) record the real local Git operation and simulated hosted outcomes.
+
+Changed paths cover the README, context, selection, audit and generated file map, both evaluation documents, the router, the host, local Git and GitHub references, and the Full Send, Full Stop, Review Loop, File PR, Babysit PR, and Leaving PR Comments component files. The standalone proposal was removed from the working tree.

@@ -1,42 +1,24 @@
 ---
 name: full-stop
-description: Prepare a scoped change or pull request for the user to merge. Use when full stop clearly names that workflow or the user asks for a ready but unmerged PR.
+description: Prepare a scoped Git change for the user to integrate. Use for full stop or a request for a ready but unmerged branch or pull request.
 ---
 
 # Full Stop
 
-Read the [host contract](../ai-engineering/references/host.md) before using this component.
+Read the [host contract](../ai-engineering/references/host.md) and use [Full Send](../full-send/SKILL.md) through its merge gate. Full Stop hands off the scoped candidate for the user to integrate. A rhetorical “full stop” grants no write.
 
-Do the same work as `full-send`, but stop with the PR ready for the user to merge.
-Never merge it.
+## Keep the target unchanged
 
-Read [full-send](../full-send/SKILL.md) and follow its proof, review, and babysitting steps within the user's actual request and target policy. The overrides below take precedence. A rhetorical "full stop" in unrelated prose is not a request to push or prepare a PR.
+Perform scoped commits, pushes, and branch updates within the user's grant and project policy. Never merge, enable auto-merge, enter a merge queue, push to the target branch, bypass a gate, or delegate integration.
 
-## No merging
+On a hosted route, read the existing request before starting work. Disable authorized automatic merge and remove the request from any merge queue before work begins. Verify both controls again before each push or request update and at handoff. For a new request, verify the creation path will leave it unmerged, then read back the controls. If automatic integration cannot be ruled out or disabled within scope, stop before writing. Report any control changes. If another actor already merged the request, report the observed result.
 
-Perform scoped commits, pushes, and branch updates only under the user's request and the target's history policy. Never merge, enable auto-merge, enter a merge queue, push
-to the default branch, bypass branch protection, or delegate those actions.
+## Handoff
 
-Disable existing auto-merge and remove the PR from any merge queue before
-work begins; check again before each push. Report these changes. If you
-cannot prevent automatic merging, report the blocker before proceeding.
+Reread the target, candidate, proof, and review. On a hosted route, verify the live request is open, ready for review, mergeable, and configured to remain unmerged. Release its watcher before handing off. On the local route, verify readiness without moving the target ref.
 
-## Stop at the gate
+- **Ready to merge:** All readiness conditions pass.
+- **Waiting for required approval:** Only mandatory approval remains, confirmed by current evidence.
+- **Blocked:** Report the remaining gate, what you tried, and what is needed.
 
-Use full-send's merge gate as the readiness check. Replace its merge and
-final report steps with a handoff. Proof and review must cover the final diff;
-recheck behavior changes and meaningful conflict fixes before handoff.
-
-Fetch the target branch and check the live PR's head, base, checks, reviews,
-and mergeability. Confirm it is open, not a draft, and not set to merge
-without the user. If someone else merged it, report that instead.
-
-- **Ready to merge:** the merge gate passes. Leave the PR open and unmerged.
-- **Waiting for required approval:** only human approval remains. Confirm
-  that this is the actual blocker.
-- **Blocked:** explain what prevents readiness, what you tried, and what is
-  needed. Follow full-send's rules for asking the user.
-
-In T3 Code, call `unwatch_pull_request` before the handoff or a question.
-Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged.
+Report the candidate and target refs and revisions, request link if applicable, check and review outcomes, and remaining risks. Confirm the request is still unmerged or the local target is unchanged by Full Stop.

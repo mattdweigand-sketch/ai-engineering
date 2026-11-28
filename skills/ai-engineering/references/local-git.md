@@ -1,0 +1,10 @@
+# Local Git integration
+
+Use the route and evidence rules in the [host contract](host.md). A local Full Send integrates into a named local branch. Use an existing target and a committed, reviewed candidate. Project policy must permit fast-forward integration. If it requires another method or a hosted gate you cannot satisfy, report the blocker.
+
+1. Record the full local target ref, its verified tip, and the exact reviewed candidate commit and tree. Run the project's prescribed checks with its normal commands and record local evidence. Read any required external result for the relevant candidate through the project's documented tool.
+2. At the merge gate, inspect the working tree and `git worktree list --porcelain`. Use a clean target checkout you control for this operation. If switching is safe, switch to the named target branch and verify its checked-out ref and tip again. Preserve unrelated dirty work and active linked worktrees. Do not force a switch or write a ref behind an occupied checkout.
+3. Hold exclusive use of that checkout and target branch from the final check through integration, or use a project-approved operation that checks the expected target tip atomically and respects worktrees and policy. With the target checked out, verify the tip still equals the verified target and that it is an ancestor of the exact candidate with `git merge-base --is-ancestor <verified-target-tip> <reviewed-commit>`. Then run `git merge --ff-only <reviewed-commit>` without bypassing hooks. If the target moved or exclusive use cannot be established, revalidate or report the blocker.
+4. Read back the target ref. It must point at the exact reviewed commit. If the merge command fails or reports an ambiguous result, read the ref and checkout state before retrying or reporting completion.
+
+For Full Stop, use read-only checks for the same readiness conditions and hand off the candidate and target refs, both revisions, and the evidence. Keep the target ref unchanged. Local Git does not require a remote, hosted request, or watcher.

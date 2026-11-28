@@ -1,87 +1,21 @@
 ---
 name: babysit-pr
-description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
+description: Monitor a hosted pull request or merge request through review and CI.
 ---
 
 # Babysit PR
 
 Read the [host contract](../ai-engineering/references/host.md) before using this component.
 
-Many repos have AI review bots. They're helpful, even if they are not always
-right.
+Bind a hosted request and the permitted operations before starting. Use the [GitHub route](../ai-engineering/references/github.md) for GitHub. For another service, use the target project's documented status and watch tools. Use one watcher under the host contract. If the service has no available watcher, use its documented way to wait for or query the required state. Continue while it can advance the task. Report a pending or inaccessible gate if the tools cannot provide the needed evidence. Do not invent a watcher or a tight polling loop.
 
-## Waiting
-
-Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: the host's native PR watcher when available, or the bundled `pr-wait` helper. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
-
-### In T3 Code: `watch_pull_request`
-
-Handle the existing checks and comments first. Then call
-`watch_pull_request` and end your turn. T3 Code wakes you with a message when
-a check fails, the required checks pass, someone comments or reviews, or the
-branch conflicts.
-
-- **Only the thread that owns the PR watches it.** If you are a delegated
-  child task (a reviewer, a Sol round, any `delegate_task` child), never call
-  `watch_pull_request`. The parent owns the PR. Do not watch PRs you are not
-  working on.
-- **A wake is news, not a merge decision.** Check the merge gate yourself.
-- **Unwatch when you hand off.** A watched thread stays in Working and out of
-  the user's inbox. When you stop (ready, blocked, or asking the user a question),
-  call `unwatch_pull_request` first. A merge or close ends the watch on its
-  own.
-- **"Stopped watching, could not read it"** usually means GitHub's rate limit
-  is used up. Run `gh api rate_limit --jq .resources.graphql` before you
-  watch again. If `remaining` is near 0, wait for `reset` with one background
-  command, then watch again. Never watch again in a tight loop.
-
-### Everywhere else: `pr-wait`
-
-Wait with [scripts/pr-wait](scripts/pr-wait) from this skill's directory (use its absolute path). The helper requires Python 3.9 or newer and an authenticated `gh`. Use `--until green` for general CI watching. Its `ready` mode has upstream Greptile/Macroscope assumptions and is not a universal release gate. Target-required checks, reviewers, thread state, and permissions must still be read before a release.
-
-```bash
-pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
-```
-
-It prints one line per real event. It exits 0 when the `--until` condition is
-met or the PR merges, 1 when it needs you (a required check failed, conflicts,
-unresolved threads, PR closed), and 2 on bad input.
-
-- `ready` (default): required checks green, Greptile or Macroscope reviewed the
-  head, and no unresolved threads. Use this to babysit.
-- `green`: required checks only. Use it when the repo has no Greptile or
-  Macroscope.
-- `any-change`: exit on the first event.
-
-In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each
-line wakes you. Without a monitor, run it as one long command. It ends on its
-own.
-
-Start it again after you push, after you handle an exit 1, and after a resume.
-It remembers what it already reported, so nothing that arrived in between is
-lost. If it says another pid already watches the PR, do not start a second one.
-Kill the old one only if its events do not reach you.
-
-With either watcher: when an event needs no action, end your turn without a
-message. Never post or say "still waiting".
-
-## GitHub rate limits
-
-`gh pr create`, `gh pr view`, and `gh pr checks` use GraphQL. When GraphQL is
-used up, the REST limit is separate and usually still has room. Use
-`gh api repos/<owner>/<repo>/pulls/<n>` to read a PR, and
-`gh api repos/<owner>/<repo>/commits/<sha>/check-runs` for checks.
+Read the current request and handle existing check or review events before waiting. On wake, reread the actual head, target, checks, and reviews. Resume the watch after pushing a verified fix. Stop the owned watch when you hand off or complete the task.
 
 ## Reviews
 
 Use check results for the current head. Recheck unresolved earlier findings against the current candidate, and drop them only when evidence shows they are fixed or stale. An unrelated push does not resolve a finding. Verify every bot
 finding against the source before changing code. Fix real findings and CI
 failures, distinguish repository failures from infrastructure flakes, and record a written reason when dismissing false positives. External replies require the existing scoped grant.
-
-If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
-reply to a Macroscope finding. Its findings cite them.
 
 Use the target repo's policy to decide which bots and reviews gate release. Do not downgrade a required review based on its vendor name.
 
@@ -99,12 +33,6 @@ narrows code.
 
 ## Base branch and merging
 
-Keep an eye on the actual base branch and update this branch under the target's history policy when needed. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
-If an overlapping PR makes this one obsolete, stop monitoring, report it to the
-user, and ask before closing the PR unless closure was explicitly authorized.
+Refresh the configured target using the selected route. Before declaring readiness, verify the candidate is up to date, including on projects without an enforced freshness rule. Follow the target's history policy for updates and rerun affected proof and current review before pushing a changed candidate.
 
-If nothing has changed, stay quiet rather than posting filler comments. When the watcher exits successfully, read the target's required reviews, check coverage, unresolved threads, and current candidate before claiming readiness. A watcher result alone does not clear a release. Merge only when the user explicitly requested it; otherwise hand off the observed state and any remaining blockers. Right before a merge, run `git fetch` and
-check the PR again. Follow the target's up-to-date and merge-queue rules. A base update that changes the reviewed candidate needs fresh affected proof and verification. Preserve the target's history policy rather than forcing a rebase.
+If an overlapping request makes this one obsolete, stop monitoring and report it. Closing it requires authorization. Stay quiet when an event needs no action. Read required reviews, check coverage, unresolved threads, mergeability, and the current candidate before claiming readiness. A watcher result cannot clear a gate. Merge only when requested and authorized, using the [Full Send gate](../full-send/SKILL.md#merge-gate) and the selected service's documented merge and result readback. Otherwise hand off the observed state.

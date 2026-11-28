@@ -1,6 +1,6 @@
 ---
 name: leaving-pr-comments
-description: Format a GitHub pull request comment or review reply that the user has authorized. This skill supplies formatting, not permission to post.
+description: Format a hosted change-request comment or review reply that the user has authorized. This skill supplies formatting, not permission to post.
 ---
 
 # Leaving PR Comments
@@ -19,5 +19,5 @@ Write the comment itself in a direct style:
 - Distinguish verified facts from judgment.
 
 Preview the final Markdown before posting so quoting and blank lines render as
-shown. After posting, verify that GitHub returned the comment or review URL.
+shown. After posting, verify the comment or review URL or ID from the selected service.
 Resolve a review thread only after its response was posted successfully.
