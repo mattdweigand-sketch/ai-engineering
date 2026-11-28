@@ -26,3 +26,15 @@ Package validation, new-skill metadata validation, whitespace checks, and nine i
 The Node task passed from a frozen copied pack. It discovered the workspace commands from manifests and CI, fixed only the two permitted files, and ran syntax, tests, build, and real callers. A separate root check reproduced the final passes, proved the new tests fail on the original bug, and checked scope and copied-pack preservation. It reported version 0.1.0 with the copy's Git identity unknown. The later Git-environment correction changes no discovery instruction and is covered by the new unit case.
 
 Independent verifier `/root/discovery_version_verifier` returned PASS for B1, B2, and fixture isolation on the final 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`. It independently passed all nine tests, package validation, map freshness, and whitespace checks, confirmed source pins, watcher, and licenses were preserved, and found no remaining owner-consumer conflict. Only this receipt and evaluation status text were updated after review. The release tag is created at the final commit after these checks. [Evaluation results](evals/RESULTS.md) own current coverage and its limits.
+
+## Full Send portability proposal
+
+The [spec](FULL-SEND-SPEC.md) and [README](README.md) describe the proposed refactor and present support. These are documentation changes. The component changes in this table are proposed.
+
+| Finding | Bucket | Action | Location and evidence | Recommendation |
+|---|---|---|---|---|
+| FS1 Separate the workflow from hosted commands | Durable | retune | [Full Send merge gate](skills/full-send/SKILL.md#merge-gate), “GitHub reports it as mergeable” | Resolve the integration route in the host contract. Preserve the GitHub behavior in its route and define equivalent evidence for local and other hosted routes. |
+| FS2 Resolve the review base from the target | Durable | retune | [Review Loop scope](skills/review-loop/SKILL.md#1-scope), “Find the base after `git fetch origin`” | Pass the resolved target and candidate to Review Loop. Preserve standalone local review with an explicit base or scoped snapshot. |
+| FS3 State current release coverage | Reference | add provenance | [Full Send steps](skills/full-send/SKILL.md#steps), “Babysit the PR” | Keep GitHub as the documented current release route and link the local and other-host work as a proposal. |
+
+The first independent review held FS1 because the proposed GitHub route relied on host checks or a queue for target freshness. The spec now requires an explicit check of the configured target tip and includes a no-queue fixture. Independent verifier `/root/full_send_spec_recheck` passed FS1–FS3 on spec SHA-256 `25667173fdbc6d3af0b79c5a383728eca9468fee9f2ccb57f965ade68bff0600`. Pack, map, whitespace, and local link checks passed. The verifier walked the current GitHub route from the entry point. This receipt covers documentation and navigation. The proposed routes and live services were not exercised.
