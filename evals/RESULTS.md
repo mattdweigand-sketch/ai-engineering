@@ -16,6 +16,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
 | Inspection routes, area contracts, and generated file map | Package and ICM root checks, 6 synthetic index checks, and independent root walk passed | Structure and navigation do not prove task judgment or live behavior |
 | Multi-provider review and complete live release flows | Not tested | No merge, deployment, or installed-skill behavior is implied |
+| Redundant-test pruning | [Native worker comparison](#redundant-test-pruning) | One synthetic suite and one worker per instruction variant |
 
 ## Structure and source checks
 
@@ -105,6 +106,12 @@ Agent `/root/node_discovery_task` started from the copied pack's root entry on a
 The task recorded pack 0.1.0, source folder, and unknown revision, dirty state, and release match. It used the first frozen 46-file candidate `bd1636e6c1e9960823b24dc57d24a797f5228b2fc698450ce5cd1729e8c46b22`. The later helper correction strips inherited Git settings and is covered by the new unit regression. Raw task evidence is in ignored `.checks/node-discovery-qu_fj5j6-oracle.json`.
 
 The first independent review passed B1 and held B2 for the inherited Git override. The next pass accepted the helper and held release verification for inherited Git settings in fixture setup. The final independent pass returned PASS for B1, B2, and fixture isolation on the 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`, independently passing all nine tests, package, map, and whitespace checks. It found no remaining concrete defect. Only the audit receipt and evaluation status text were updated afterward. The optional installed discoverability checker could not execute its rg binary; its zero exit is not passing evidence. New public API names and types were reviewed directly. These are nine controlled version and fixture-isolation tests and one Node task on one agent host. Remote-URL execution and other agent products remain untested.
+
+## Redundant-test pruning
+
+Two isolated native systems-bot workers received the same 12-test fixture and version 0.1.1 at commit `2429a155e00e9140e9e845a01c9ddddc05bb8126`. The proposed copy added only the pruning paragraph in Test Behavior (component SHA-256 `791e9281a6ef6304e3e2938f5cfa1a3321d0e1ea480676624aa903e6d25490c2`). On the 13 preselected faults, both edited suites caught 11 in the PR lane and 12 with nightly included. Both passed the two behavior-preserving changes. Both missed the supported-west-zone fault.
+
+The worker using the paragraph kept 10 tests, including the PR check for a ready quote, and removed its duplicate. The other worker kept seven. After the decisions were frozen, six faults were injected into the returns of two public methods independently. The original suite and the suite produced with the paragraph caught all six. The other suite missed two quote regressions. These results cover one synthetic assignment with the native worker setting `harness=false`.
 
 ## Limits
 

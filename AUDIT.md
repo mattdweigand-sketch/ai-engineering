@@ -50,3 +50,7 @@ The first independent review held FS1 because the proposed GitHub route relied o
 Independent verifier `/root/portability_verifier` passed FS1–FS3 on snapshot `2bc907f349c5161e5cc7703ce99955643073ff73d32f5c837d8bf464f0a72fe8`, before this receipt was added. It confirmed the hosted authorization boundary, the github.com watcher binding and queue wait, the source revision check after merge, and the evidence limits. Pack validation, map freshness, whitespace, 9 version tests, and 8 watcher tests passed. [Evaluation results](evals/RESULTS.md#full-send-and-full-stop-route-portability) record the real local Git operation and simulated hosted outcomes.
 
 Changed paths cover the README, context, selection, audit and generated file map, both evaluation documents, the router, the host, local Git and GitHub references, and the Full Send, Full Stop, Review Loop, File PR, Babysit PR, and Leaving PR Comments component files. The standalone proposal was removed from the working tree.
+
+## Require proof for redundant-test deletion
+
+The [test behavior component](skills/principle-test-behavior-not-implementation/SKILL.md) previously said “Rewrite or delete the rest” without requiring a surviving test to catch the same fault. The added paragraph places that decision in the component that owns test retention. It matches the variant used in the [native worker comparison](evals/RESULTS.md#redundant-test-pruning).
