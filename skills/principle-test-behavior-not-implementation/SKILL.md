@@ -15,3 +15,5 @@ Judge each test against two imagined edits:
 - **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
 
 Keep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type that callers branch on, not the message.
+
+For each proposed redundant test, identify its distinct public behavior and the surviving same-lane check. In a disposable copy, inject a representative behavior-breaking fault and run it before and after the deletion. If it fails before and passes afterward, retain or replace the test. To remove a true duplicate, verify the same fault still fails in the surviving check. Distinguish behavior-preserving refactors when assessing source-coupled tests.
