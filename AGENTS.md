@@ -1,23 +1,33 @@
-# AI Engineering
+# AI Engineering — Entry Map
 
 Reusable engineering instructions from pstack and tstack. Read them directly from a checkout, a copied folder, or the linked repository. No plugin or installed skill is required.
 
-## Inspect the pack
-
-Read [CONTEXT.md](CONTEXT.md) for reading paths, file owners, and state locations. Use [FILE-MAP.md](FILE-MAP.md) to find every distributed source file. The component router remains the home for engineering task choices.
-
-## Apply to a project
-
-Use [the component router](skills/ai-engineering/SKILL.md) to select the instructions for the user's task. Its [host contract](skills/ai-engineering/references/host.md) owns the distinction between this instruction pack and the target project, including file paths and command locations.
-
 The project to change comes from the user's request or clearly established project context. This folder is the instruction source. Change the pack itself only when the user asks to maintain AI Engineering.
 
-## Routes
+## Folder map
 
-- To change this pack, use Matt's `skill-tune` workflow and the maintenance route in [CONTEXT.md](CONTEXT.md). Read the affected component, its peer links, and the relevant audit entry. Preserve source detail unless a concrete finding justifies a change.
-- To check structure, run `python3 scripts/validate_pack.py`.
+```text
+ai-engineering/
+├── AGENTS.md       Entry map, task routes, and pack boundaries
+├── CONTEXT.md      Reading paths, file owners, state, and maintenance contract
+├── README.md       Copy-or-point quickstart and upstream credits
+├── VERSION         Pack release version
+├── _meta/          Source index (_index.md), provenance (sources.json, selection.md), updating.md
+├── skills/         Component router (ai-engineering/), host references, notices, and 23 task skills
+├── scripts/        Deterministic pack validator, version readback, and index builder
+└── evals/          Check contract (CONTEXT.md), RESULTS.md, audit.md, and tests/
+```
 
-Source records live in `sources.json`. Component choices live in `SELECTION.md`.
+## Routing
+
+| Task | Go to | Read | Do NOT load |
+|---|---|---|---|
+| Apply engineering methods to a project | `skills/ai-engineering/` | [SKILL.md](skills/ai-engineering/SKILL.md), [host.md](skills/ai-engineering/references/host.md), then selected `skills/<component>/SKILL.md` | `_meta/`, `evals/`, and unselected components |
+| Inspect file owners, provenance, or inventory | `_meta/` | [CONTEXT.md](CONTEXT.md), then [_index.md](_meta/_index.md), [selection.md](_meta/selection.md), or [sources.json](_meta/sources.json) | Unselected task procedures and execution scratch |
+| Check or evaluate this pack | `evals/` | [evals/CONTEXT.md](evals/CONTEXT.md), [evals/RESULTS.md](evals/RESULTS.md), and run `python3 scripts/validate_pack.py` | Target production systems and stale `.checks/` scratch |
+| Maintain, tune, or update this pack | `.` | [CONTEXT.md](CONTEXT.md#maintain-this-pack), [_meta/updating.md](_meta/updating.md), affected component + peer links, and [evals/audit.md](evals/audit.md) | Unrelated tuning passes and unselected components |
+
+To change this pack, use Matt's `skill-tune` workflow and the maintenance route in [CONTEXT.md](CONTEXT.md#maintain-this-pack). Preserve source detail unless a concrete finding justifies a change.
 
 ## Boundaries
 
@@ -29,4 +39,4 @@ Source records live in `sources.json`. Component choices live in `SELECTION.md`.
 - Local checks, independent agent runs, and live service tests prove different things. Label them correctly.
 - Do not install skills, publish the repo, or change another registry without authorization.
 
-`evals/` stores generalized test descriptions and results. `.checks/` is ignored scratch for isolated tests and verification.
+`evals/` stores generalized check contracts, audit receipts, test suites, and results. `.checks/` is ignored scratch for isolated tests and verification.

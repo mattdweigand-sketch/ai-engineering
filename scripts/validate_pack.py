@@ -36,7 +36,7 @@ def check_engineering_collection(root: Path) -> list[str]:
     """Keep copied skills and their dependency links inside one portable collection."""
     errors = []
     try:
-        manifest = json.loads((root / "sources.json").read_text())
+        manifest = json.loads((root / "_meta/sources.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         return [f"Cannot read source manifest: {error}"]
     components = manifest.get("components")
@@ -139,13 +139,13 @@ def main() -> int:
                 errors.append(f"Check contract needs {heading}")
     map_check = subprocess.run([sys.executable, str(root / "scripts/rebuild_map.py"), "--check"], capture_output=True, text=True)
     if map_check.returncode:
-        errors.append(map_check.stderr.strip() or "File-map check failed")
+        errors.append(map_check.stderr.strip() or "Source-index check failed")
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         return 1
     count = len(list((root / "skills").glob("*/SKILL.md")))
-    print(f"PASS {count} skills, pack version, local peer links, source metadata, notices, unchanged watcher bytes, and file-map freshness")
+    print(f"PASS {count} skills, pack version, local peer links, source metadata, notices, unchanged watcher bytes, and source-index freshness")
     print("Not checked: agent decisions, external link availability, Markdown anchors, or live GitHub state")
     return 0
 

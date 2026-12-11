@@ -14,7 +14,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Full Send and Full Stop route portability | Local Git task passed with a real fast-forward. GitHub and GitLab-style simulations passed | Hosted service writes, remote queues, and approval signals were simulated |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
-| Inspection routes, area contracts, and generated file map | Package and ICM root checks, 6 synthetic index checks, and independent root walk passed | Structure and navigation do not prove task judgment or live behavior |
+| Inspection routes, area contracts, and generated source index | Package and ICM root/link checks, preflight-verified `_meta/` and `evals/tests/` shelf migration, 9 version tests, and 8 watcher tests passed | Structure and navigation do not prove task judgment or live behavior |
 | Multi-provider review and complete live release flows | Not tested | No merge, deployment, or installed-skill behavior is implied |
 | Redundant-test pruning | [Native worker comparison](#redundant-test-pruning) | One synthetic suite and one worker per instruction variant |
 
@@ -26,7 +26,7 @@ This table is maintained from observed checks. Detailed results below retain the
 
 ## Synthetic watcher checks
 
-`python3 evals/test_pr_wait.py` passed 8 tests. These cover merged and closed states, failed and missing required checks, stable green checks, missing upstream bot review, conflicts, and rejected PR arguments. Service responses are synthetic and persistence is redirected into ignored test scratch. Python 3.9.6 ran the retained helper successfully.
+`python3 evals/tests/test_pr_wait.py` (originally `evals/test_pr_wait.py`) passed 8 tests. These cover merged and closed states, failed and missing required checks, stable green checks, missing upstream bot review, conflicts, and rejected PR arguments. Service responses are synthetic and persistence is redirected into ignored test scratch. Python 3.9.6 ran the retained helper successfully.
 
 ## Full Send and Full Stop route portability
 
@@ -112,6 +112,12 @@ The first independent review passed B1 and held B2 for the inherited Git overrid
 Two isolated native systems-bot workers received the same 12-test fixture and version 0.1.1 at commit `2429a155e00e9140e9e845a01c9ddddc05bb8126`. The proposed copy added only the pruning paragraph in Test Behavior (component SHA-256 `791e9281a6ef6304e3e2938f5cfa1a3321d0e1ea480676624aa903e6d25490c2`). On the 13 preselected faults, both edited suites caught 11 in the PR lane and 12 with nightly included. Both passed the two behavior-preserving changes. Both missed the supported-west-zone fault.
 
 The worker using the paragraph kept 10 tests, including the PR check for a ready quote, and removed its duplicate. The other worker kept seven. After the decisions were frozen, six faults were injected into the returns of two public methods independently. The original suite and the suite produced with the paragraph caught all six. The other suite missed two quote regressions. These results cover one synthetic assignment with the native worker setting `harness=false`.
+
+## ICM root shelf restructure
+
+Starting from `v0.1.2` (`171ea5cd4bf5674d4da5de16f10d6d0490ee3622`), all seven moved files passed `icm-architect/scripts/migration_preflight.py` preflight and `--verify` whole-file SHA-256 checks before old paths were removed and links updated. `VERSION`, `scripts/*.py`, and all 31 files under `skills/` kept their established paths; `skills/` remained byte-for-byte unchanged.
+
+`python3 scripts/rebuild_map.py --check`, `python3 scripts/validate_pack.py`, `python3 scripts/pack_version.py --json`, `python3 evals/tests/test_pack_version.py` (9 tests), `python3 evals/tests/test_pr_wait.py` (8 tests), and `icm-architect/scripts/links.py` passed on the restructured tree. All 37 Markdown files have distinct `# ` H1 titles and zero broken local links or declared `evals/CONTEXT.md` inputs.
 
 ## Limits
 

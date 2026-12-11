@@ -1,8 +1,8 @@
 # Pack versions and updates
 
-[VERSION](VERSION) identifies the pack release. Its Git tag is `v` followed by that version. [sources.json](sources.json) separately records the upstream pstack and tstack versions.
+[VERSION](../VERSION) identifies the pack release. Its Git tag is `v` followed by that version. [sources.json](sources.json) separately records the upstream pstack and tstack versions.
 
-The [host contract](skills/ai-engineering/references/host.md#pack-identity) owns the readback for each engineering task. The helper reads only the pack containing the script, needs Python 3, and makes no network calls. Without Python, read VERSION directly and report only the identity visible to the current host.
+The [host contract](../skills/ai-engineering/references/host.md#pack-identity) owns the readback for each engineering task. The helper reads only the pack containing the script, needs Python 3, and makes no network calls. Without Python, read VERSION directly and report only the identity visible to the current host.
 
 ## Update a checkout
 

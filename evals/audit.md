@@ -2,11 +2,11 @@
 
 ## Current decisions
 
-- Use this pack as plain Markdown by pointing at it or copying it into a project. No plugin or skill registration is required.
-- Keep the task catalog in the [component router](skills/ai-engineering/SKILL.md). The [host contract](skills/ai-engineering/references/host.md) owns target paths, tools, permissions, evidence, and runtime state.
-- Keep component methods separate and load them only for the selected task. [SELECTION.md](SELECTION.md) owns the reasons, adaptations, and overlap choices.
-- Keep source commits, original hashes, and both MIT notices. [sources.json](sources.json) records upstream bytes, including metadata no longer shipped here. It is not the current file inventory.
-- Keep inspection routes and the generated [file map](FILE-MAP.md). [Evaluation results](evals/RESULTS.md) own check coverage and its limits.
+Canonical entry routes and file ownership live in [AGENTS.md](../AGENTS.md) and [CONTEXT.md](../CONTEXT.md):
+
+- Use this pack as plain Markdown by pointing at it or copying it into a project, with task routing owned by the [component router](../skills/ai-engineering/SKILL.md) and target boundaries owned by the [host contract](../skills/ai-engineering/references/host.md).
+- Keep provenance, selection rationale, update procedures, and the generated source index shelved under `_meta/` ([selection.md](../_meta/selection.md), [sources.json](../_meta/sources.json), [updating.md](../_meta/updating.md), [_index.md](../_meta/_index.md)) so root holds only entry catalogs, [README.md](../README.md), and [VERSION](../VERSION).
+- Keep verification contracts, observed coverage, tuning receipts, and isolated unit tests under `evals/` ([CONTEXT.md](CONTEXT.md), [RESULTS.md](RESULTS.md), `audit.md`, `tests/`).
 
 Resolved tuning history and earlier independent receipts remain in [Git history](https://github.com/mattdweigand-sketch/ai-engineering/blob/b2a0d1b8c3c731600816783e21e03dd3b0843c24/AUDIT.md).
 
@@ -25,7 +25,7 @@ Package validation, new-skill metadata validation, whitespace checks, and nine i
 
 The Node task passed from a frozen copied pack. It discovered the workspace commands from manifests and CI, fixed only the two permitted files, and ran syntax, tests, build, and real callers. A separate root check reproduced the final passes, proved the new tests fail on the original bug, and checked scope and copied-pack preservation. It reported version 0.1.0 with the copy's Git identity unknown. The later Git-environment correction changes no discovery instruction and is covered by the new unit case.
 
-Independent verifier `/root/discovery_version_verifier` returned PASS for B1, B2, and fixture isolation on the final 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`. It independently passed all nine tests, package validation, map freshness, and whitespace checks, confirmed source pins, watcher, and licenses were preserved, and found no remaining owner-consumer conflict. Only this receipt and evaluation status text were updated after review. The release tag is created at the final commit after these checks. [Evaluation results](evals/RESULTS.md) own current coverage and its limits.
+Independent verifier `/root/discovery_version_verifier` returned PASS for B1, B2, and fixture isolation on the final 46-file snapshot `a0e52209fa329a1f39d3a8dc37375624858d082d06c9fe233fdf87c89fa832b9`. It independently passed all nine tests, package validation, map freshness, and whitespace checks, confirmed source pins, watcher, and licenses were preserved, and found no remaining owner-consumer conflict. Only this receipt and evaluation status text were updated after review. The release tag is created at the final commit after these checks. [Evaluation results](RESULTS.md) own current coverage and its limits.
 
 ## Full Send portability proposal
 
@@ -47,10 +47,21 @@ The first independent review held FS1 because the proposed GitHub route relied o
 | FS2 | Review Loop uses the bound candidate and diff base for integration, with standalone local, remote, and unborn repository paths. |
 | FS3 | The README describes the active routes and links to measured coverage. The proposal is archived in the released tag. |
 
-Independent verifier `/root/portability_verifier` passed FS1–FS3 on snapshot `2bc907f349c5161e5cc7703ce99955643073ff73d32f5c837d8bf464f0a72fe8`, before this receipt was added. It confirmed the hosted authorization boundary, the github.com watcher binding and queue wait, the source revision check after merge, and the evidence limits. Pack validation, map freshness, whitespace, 9 version tests, and 8 watcher tests passed. [Evaluation results](evals/RESULTS.md#full-send-and-full-stop-route-portability) record the real local Git operation and simulated hosted outcomes.
+Independent verifier `/root/portability_verifier` passed FS1–FS3 on snapshot `2bc907f349c5161e5cc7703ce99955643073ff73d32f5c837d8bf464f0a72fe8`, before this receipt was added. It confirmed the hosted authorization boundary, the github.com watcher binding and queue wait, the source revision check after merge, and the evidence limits. Pack validation, map freshness, whitespace, 9 version tests, and 8 watcher tests passed. [Evaluation results](RESULTS.md#full-send-and-full-stop-route-portability) record the real local Git operation and simulated hosted outcomes.
 
 Changed paths cover the README, context, selection, audit and generated file map, both evaluation documents, the router, the host, local Git and GitHub references, and the Full Send, Full Stop, Review Loop, File PR, Babysit PR, and Leaving PR Comments component files. The standalone proposal was removed from the working tree.
 
 ## Require proof for redundant-test deletion
 
-The [test behavior component](skills/principle-test-behavior-not-implementation/SKILL.md) previously said “Rewrite or delete the rest” without requiring a surviving test to catch the same fault. The added paragraph places that decision in the component that owns test retention. It matches the variant used in the [native worker comparison](evals/RESULTS.md#redundant-test-pruning).
+The [test behavior component](../skills/principle-test-behavior-not-implementation/SKILL.md) previously said “Rewrite or delete the rest” without requiring a surviving test to catch the same fault. The added paragraph places that decision in the component that owns test retention. It matches the variant used in the [native worker comparison](RESULTS.md#redundant-test-pruning).
+
+## ICM root shelf restructure
+
+Scope is the ICM root folder restructure against `v0.1.2` (`171ea5cd4bf5674d4da5de16f10d6d0490ee3622`), preserving `VERSION`, `skills/**`, and `scripts/*.py` paths for copied-folder and plugin consumers.
+
+| Finding | Bucket | Action | Prior location and evidence | Recommendation and applied change |
+|---|---|---|---|---|
+| ICM1 Consolidate duplicate root maps and colliding H1 titles | Duplicate | delete | `README.md` `## Repo map`; `# AI Engineering` H1 shared across `AGENTS.md`, `README.md`, and `skills/ai-engineering/SKILL.md` | Placed the single canonical folder map and ICM routing table (`Task`, `Go to`, `Read`, `Do NOT load`) in `AGENTS.md`, replaced the `README.md` duplicate tree with links, and gave `AGENTS.md`, `README.md`, and `_meta/_index.md` distinct H1 titles. |
+| ICM2 Shelve flat-root provenance, lifecycle, and index files | Reference | move to reference | Root `FILE-MAP.md`, `SELECTION.md`, `sources.json`, `UPDATING.md`, and `AUDIT.md` | Moved provenance, update runbook, and generated index into `_meta/` (`_index.md`, `selection.md`, `sources.json`, `updating.md`) and moved `AUDIT.md` into `evals/audit.md` via SHA-256 verified `migration_preflight.py` copies. |
+| ICM3 Separate Python unit tests from Markdown evaluation shelves | Executable | move to script/test/schema/hook | `evals/test_pack_version.py` and `evals/test_pr_wait.py` mixed at the top of `evals/` | Moved both `unittest` suites into `evals/tests/` and updated `ROOT` parent depth and `evals/CONTEXT.md` commands. |
+| ICM4 Prune undocumented ignore entries and backtick check inputs | Durable | retune | `.gitignore` `.venv/`, `.env*`, `.audit/`, `decisions.tsv`; prose-only `evals/CONTEXT.md` `## Inputs` | Trimmed `.gitignore` to active OS/Python caches and `.checks/`, and added exact backticked paths under `evals/CONTEXT.md` `## Inputs` so `links.py` validates them. |
