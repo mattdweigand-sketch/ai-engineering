@@ -14,7 +14,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Full Send and Full Stop route portability | Local Git task passed with a real fast-forward. GitHub and GitLab-style simulations passed | Hosted service writes, remote queues, and approval signals were simulated |
 | Local bug fix and read-only review | Passed the two original isolated agent tasks | A small sample, not a general quality ranking |
 | Separate-folder and nested-copy use | Passed both plain-file agent tasks and independent portability review | Other agents and remote-URL task execution are untested |
-| Inspection routes, area contracts, and generated source index | Package and ICM root/link checks, preflight-verified `_meta/` and `evals/tests/` shelf migration, 9 version tests, and 8 watcher tests passed | Structure and navigation do not prove task judgment or live behavior |
+| Inspection routes, area contracts, and generated source index | Package and ICM root/link checks, preflight-verified `_meta/` and `evals/tests/` shelf migration, 9 version tests, 8 watcher tests, and independent `ICM1`–`ICM4` cold-walk verification passed | Structure and navigation do not prove task judgment or live behavior |
 | Multi-provider review and complete live release flows | Not tested | No merge, deployment, or installed-skill behavior is implied |
 | Redundant-test pruning | [Native worker comparison](#redundant-test-pruning) | One synthetic suite and one worker per instruction variant |
 
@@ -117,7 +117,7 @@ The worker using the paragraph kept 10 tests, including the PR check for a ready
 
 Starting from `v0.1.2` (`171ea5cd4bf5674d4da5de16f10d6d0490ee3622`), all seven moved files passed `icm-architect/scripts/migration_preflight.py` preflight and `--verify` whole-file SHA-256 checks before old paths were removed and links updated. `VERSION`, `scripts/*.py`, and all 31 files under `skills/` kept their established paths; `skills/` remained byte-for-byte unchanged.
 
-`python3 scripts/rebuild_map.py --check`, `python3 scripts/validate_pack.py`, `python3 scripts/pack_version.py --json`, `python3 evals/tests/test_pack_version.py` (9 tests), `python3 evals/tests/test_pr_wait.py` (8 tests), and `icm-architect/scripts/links.py` passed on the restructured tree. All 37 Markdown files have distinct `# ` H1 titles and zero broken local links or declared `evals/CONTEXT.md` inputs.
+`python3 scripts/rebuild_map.py --check`, `python3 scripts/validate_pack.py`, `python3 scripts/pack_version.py --json`, `python3 evals/tests/test_pack_version.py` (9 tests), `python3 evals/tests/test_pr_wait.py` (8 tests), and `icm-architect/scripts/links.py` (37 files, 255 links and inputs, 0 broken) passed on the restructured tree and in an isolated non-Git copy. Independent reviewer `f0a9b901-1402-44c1-a9e4-c48f3a2d3b61` passed `ICM1`–`ICM4` and the four cold-walk routes from `AGENTS.md` on commit `5d331970501df52ba34c30ce10ca137604a34022`, and verified the `S1` link-formatting fix on the final commit.
 
 ## Limits
 

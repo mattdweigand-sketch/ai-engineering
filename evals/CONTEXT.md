@@ -35,7 +35,7 @@ Run required project-specific checks in the relevant target when testing an engi
 
 [RESULTS.md](RESULTS.md) owns current coverage and observed results. For each new result, name the check or task, version or snapshot, actual outcome, evidence type, and material gaps. Keep detailed run artifacts in `.checks/` or the owning host's retained records, then record the generalized result here.
 
-Mark a required check pending when it has not run, failed when it failed, and passed only for the coverage actually observed. Reused evidence retains its original version and limits. `[_meta/_index.md](../_meta/_index.md)` never supplies a validation status.
+Mark a required check pending when it has not run, failed when it failed, and passed only for the coverage actually observed. Reused evidence retains its original version and limits. [_meta/_index.md](../_meta/_index.md) never supplies a validation status.
 
 ## Human check
 
