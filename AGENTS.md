@@ -13,7 +13,7 @@ ai-engineering/
 ├── README.md       Copy-or-point quickstart and upstream credits
 ├── VERSION         Pack release version
 ├── _meta/          Source index (_index.md), provenance (sources.json, selection.md), updating.md
-├── skills/         Component router (ai-engineering/), host references, notices, and 23 task skills
+├── skills/         Component router (ai-engineering/), host references, notices, and 24 task skills
 ├── scripts/        Deterministic pack validator, version readback, and index builder
 └── evals/          Check contract (CONTEXT.md), RESULTS.md, audit.md, and tests/
 ```

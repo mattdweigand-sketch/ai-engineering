@@ -10,6 +10,7 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 | Need | Component |
 |---|---|
 | Find workspace, build, test, or lint commands when guidance is missing | [repo-discovery](../repo-discovery/SKILL.md) |
+| Audit a bloated or over-patched codebase for first-principles simplification | [deslop](../deslop/SKILL.md) |
 | Shape types, state, or interfaces before code | [architect](../architect/SKILL.md) |
 | Compare competing implementations or designs | [arena](../arena/SKILL.md) |
 | Explain runtime behavior | [how](../how/SKILL.md) |
@@ -32,6 +33,6 @@ For ordinary scoped implementation, use the target's development path. When its 
 
 For changes to shared helpers, public interfaces, schemas, or wire formats, use [blast-radius](../blast-radius/SKILL.md) and its downstream caller proof before declaring compatibility verified.
 
-Read-only questions and reviews remain read-only. A council or interrogate report does not itself authorize fixes. A multi-model comparison and an adversarial reproduction answer different questions. Neither requires running the other first.
+Read-only questions and reviews remain read-only. A deslop, council, or interrogate report does not itself authorize fixes. A multi-model comparison and an adversarial reproduction answer different questions. Neither requires running the other first.
 
 For verification, use [Prove It Works](../principle-prove-it-works/SKILL.md) and [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md) when their subject is relevant. The other supporting principles are linked from arena. Do not load a whole principle catalogue for every task.
