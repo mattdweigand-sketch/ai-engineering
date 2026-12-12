@@ -2,10 +2,11 @@
 
 Source components were selected directly from the original pstack and tstack trees. These are source-based choices, not a measured claim that every selected method is best. Locally authored additions are listed separately.
 
-## Local component
+## Local components
 
 | Component | Purpose |
 |---|---|
+| [deslop](../skills/deslop/SKILL.md) | Read-only first-principles audit of a bloated or over-patched codebase to distill real intent and propose ruthless 2-4x simplification. |
 | [repo-discovery](../skills/repo-discovery/SKILL.md) | Find workspace and build, test, and lint commands when target guidance is missing or incomplete. |
 
 The pack's VERSION, readback helper, and update procedure are local additions. They do not replace the pinned upstream source records.

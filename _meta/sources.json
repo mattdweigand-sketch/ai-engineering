@@ -274,6 +274,7 @@
     }
   ],
   "local_components": [
+    "deslop",
     "repo-discovery"
   ]
 }
