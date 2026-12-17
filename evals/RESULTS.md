@@ -17,6 +17,7 @@ This table is maintained from observed checks. Detailed results below retain the
 | Inspection routes, area contracts, and generated source index | Package and ICM root/link checks, preflight-verified `_meta/` and `evals/tests/` shelf migration, 9 version tests, 8 watcher tests, and independent `ICM1`–`ICM4` cold-walk verification passed | Structure and navigation do not prove task judgment or live behavior |
 | Multi-provider review and complete live release flows | Not tested | No merge, deployment, or installed-skill behavior is implied |
 | Redundant-test pruning | [Native worker comparison](#redundant-test-pruning) | One synthetic suite and one worker per instruction variant |
+| Catch-up skill integration | Pack validator (26 skills), map freshness (49 source files), 9 version tests, 8 watcher tests, upstream SHA-256 provenance match (`tstack@2b470e96`), and Round 1 independent review + cold walk (with `S1` `modernize` `CLOSE` handling added for Round 2) | Live hosted PR close/comment, T3 Code settle/unwatch tools, and isolated repo task execution are untested |
 
 ## Structure and source checks
 
