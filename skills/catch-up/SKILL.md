@@ -48,12 +48,13 @@ Choose **DROP** only when the evidence is clear and no explicit user hold keeps 
 
 1. **Modernize:**
    - Use [modernize](../modernize/SKILL.md) to check base-branch changes since divergence for conceptual conflicts (changed APIs, invariants, or deleted/moved paths) — a clean rebase does not prove the implementation still fits.
-   - If the PR is on hold or the goal still holds but the implementation no longer fits (`REWORK`), stop before pushing and explain the hold or smallest credible rewrite path in the ELI5.
-   - Otherwise follow [modernize](../modernize/SKILL.md) (`MODERNIZE` path) and the target repo's history policy: rebase onto the freshly fetched target branch (using a disposable worktree if the active worktree has uncommitted user edits), verify intent with `git range-diff`, run focused checks for the touched area, push with `--force-with-lease` tied to the observed pre-rebase head SHA when rebasing is permitted (or use the target's permitted update method, or stop and note the restriction), and read back the updated head.
+   - If `modernize` returns `CLOSE` with clear evidence of obsolescence and no explicit user hold, switch to **2A. DROP**. If `CLOSE` is a borderline call or the PR is on hold, stop before pushing and present the `CLOSE` evidence and recommendation in the ELI5 without closing.
+   - If the PR is on hold or `modernize` returns `REWORK` (the goal still holds, but the implementation no longer fits), stop before pushing and explain the hold or smallest credible rewrite path in the ELI5.
+   - Otherwise (`MODERNIZE`) follow [modernize](../modernize/SKILL.md) and the target repo's history policy: rebase onto the freshly fetched target branch (using a disposable worktree if the active worktree has uncommitted user edits), verify intent with `git range-diff`, run focused checks for the touched area, push with `--force-with-lease` tied to the observed pre-rebase head SHA when rebasing is permitted (or use the target's permitted update method, or stop and note the restriction), and read back the updated head.
    - With no PR yet (or in a local-only repository), rebase a clean local branch onto the latest target branch, run focused checks, and leave dirty edits untouched.
    - On any rebase, check, or push failure, stop, report the exact failure, and keep the thread active.
 2. **ELI5:** Leave the thread unsettled and summarize in plain English so the user can scan it in 15 seconds (no commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
-   - **Where it's at:** PR/issue link (or local branch), what is built, rebase/rework/hold status, and live CI/review state (or observed local check state).
+   - **Where it's at:** PR/issue link (or local branch), what is built, rebase/rework/close/hold status, and live CI/review state (or observed local check state).
    - **What's left:** 1–3 bullets on actual blockers or remaining work.
    - **Next step:** one concrete action or single decision, with your recommendation first.
