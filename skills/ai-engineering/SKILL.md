@@ -23,6 +23,7 @@ Read the [host contract](references/host.md) and the target repo's instructions.
 | Request several review perspectives | [council](../council/SKILL.md) |
 | Open or update a hosted change request | [file-pr](../file-pr/SKILL.md) |
 | Follow CI and review feedback | [babysit-pr](../babysit-pr/SKILL.md) |
+| Catch up on a stale thread, branch, or PR when asked to catch up | [catch-up](../catch-up/SKILL.md) |
 | Finish another branch or PR | [takeover](../takeover/SKILL.md) |
 | Reassess and update an old PR | [modernize](../modernize/SKILL.md) |
 | Carry an authorized local or hosted change through merge | [full-send](../full-send/SKILL.md) |

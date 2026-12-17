@@ -6,7 +6,7 @@
     },
     "tstack": {
       "url": "https://github.com/t3dotgg/tstack",
-      "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
+      "commit": "2b470e969b7a34a56a1c602d30539fcecba0efa5"
     }
   },
   "components": [
@@ -165,6 +165,17 @@
         {
           "path": "skills/babysit-pr/scripts/pr-wait",
           "sha256": "90393f85b95b78bff1b039744bdfb09dc88ff2b430e1c3df687ee6f449c97214"
+        }
+      ]
+    },
+    {
+      "component": "catch-up",
+      "source": "tstack",
+      "source_path": "skills/catch-up",
+      "source_files": [
+        {
+          "path": "skills/catch-up/SKILL.md",
+          "sha256": "da480666b63dcb371ba14f9d0c170797e842f0d40488ea2aebaf54cf742be4c7"
         }
       ]
     },
